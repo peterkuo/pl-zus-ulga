@@ -9,6 +9,7 @@ import { isAllowedPreviewFile } from './preview.mjs';
 import { validateDirectoryNames } from './directory-names.mjs';
 
 const { messages, detectLanguage } = createRequire(import.meta.url)('../locales.js');
+const calc = createRequire(import.meta.url)('../calc.js');
 const read = file => readFileSync(file,'utf8').replaceAll('\r\n','\n');
 
 test('manual update instructions require a visible update control', () => {
@@ -19,17 +20,67 @@ test('manual update instructions require a visible update control', () => {
   assert.doesNotMatch(read('offline.html'), /data-text="(?:updates|browserUpdates|downloadHelp)"/);
 });
 
-test('18 languages, complete labels and primary language fallback', () => {
-  assert.equal(Object.keys(messages).length,18);
+test('(A) PL region-locked UI supports pl and en with safe fallback', () => {
+  assert.deepEqual(Object.keys(messages).sort(), ['en', 'pl']);
   for (const [lang, t] of Object.entries(messages)) {
-    assert.equal(detectLanguage([lang]),lang);
-    for (const field of Object.keys(messages.en)) assert.ok(t[field]?.trim(),lang+' '+field);
-    for (const [,field] of read('index.html').matchAll(/data-text="([^"]+)"/g)) assert.ok(t[field],field);
+    assert.equal(detectLanguage([lang]), lang);
+    for (const field of Object.keys(messages.en)) assert.ok(t[field]?.trim(), lang + ' ' + field);
+    for (const [, field] of read('index.html').matchAll(/data-text="([^"]+)"/g)) assert.ok(t[field], lang + ' missing ' + field);
   }
-  assert.equal(detectLanguage(['pl-PL','pt-BR']),'en');
-  assert.equal(detectLanguage(['zh-Hant-CN']),'zh-TW');
-  assert.equal(detectLanguage(['zh-Hans-HK']),'zh-CN');
-  assert.equal(detectLanguage([], 'fr-CA'),'fr');
+  assert.equal(detectLanguage(['pl-PL']), 'pl');
+  assert.equal(detectLanguage(['en-GB']), 'en');
+  assert.equal(detectLanguage(['de-DE', 'pl-PL']), 'en');
+  assert.equal(detectLanguage(['zh-TW']), 'en');
+  assert.equal(detectLanguage([], 'pl-PL'), 'pl');
+});
+
+test('(A) PL LAW_META, data-region, reviewDue warning, and core ZUS math', () => {
+  assert.match(read('index.html'), /data-region="PL"/);
+  assert.equal(calc.LAW_META.region, 'PL');
+  assert.ok(calc.LAW_META.taxYear && calc.LAW_META.effectiveFrom && calc.LAW_META.reviewDue);
+  assert.ok(calc.LAW_META.authority && calc.LAW_META.officialUrl.startsWith('https://'));
+  assert.equal(calc.isLawReviewDue(new Date('2026-12-28T00:00:00Z')), false);
+  assert.equal(calc.isLawReviewDue(new Date('2027-01-01T00:00:00Z')), true);
+
+  // Verify 2025 & 2026 Preferencyjny ZUS and Duży ZUS exact integer grosze totals
+  const p2025 = calc.calcSocialFromBase(139_980, calc.ZUS_RATES[2025], true);
+  assert.equal(p2025.total, 44_290); // 442.90 zł
+  assert.equal(p2025.funduszPracy, 0);
+  const p2026 = calc.calcSocialFromBase(144_180, calc.ZUS_RATES[2026], true);
+  assert.equal(p2026.total, 45_618); // 456.18 zł
+  assert.equal(p2026.funduszPracy, 0);
+
+  const d2025 = calc.calcSocialFromBase(520_380, calc.ZUS_RATES[2025], true);
+  assert.equal(d2025.total, 177_396); // 1 773.96 zł
+  const d2026 = calc.calcSocialFromBase(565_200, calc.ZUS_RATES[2026], true);
+  assert.equal(d2026.total, 192_676); // 1 926.76 zł
+
+  // Start on 2nd grants 1 bonus partial month + 6 full months Ulga (7 months total)
+  const fc2nd = calc.buildLadderForecast({ startDate: '2026-01-02', monthlyRevenueGrosze: 950_000, mzpPrevRevenueGrosze: 11_400_000 });
+  assert.equal(fc2nd.bonusMonth, 1);
+  assert.equal(fc2nd.stages.find(s => s.id === 'ulga').months, 7);
+  assert.equal(fc2nd.stages.find(s => s.id === 'preferencyjny').months, 24);
+  assert.equal(fc2nd.stages.find(s => s.id === 'maly_zus_plus').months, 36);
+  assert.equal(fc2nd.stages.find(s => s.id === 'duzy_zus').months, 5);
+  assert.equal(fc2nd.months[0].social.total, 0);
+  assert.equal(fc2nd.months[0].healthGrosze, 83_058); // 9500*12 = 114k -> 60k..300k tier
+
+  // Start on 1st gives exact 6 months Ulga
+  const fc1st = calc.buildLadderForecast({ startDate: '2026-01-01', monthlyRevenueGrosze: 950_000 });
+  assert.equal(fc1st.bonusMonth, 0);
+  assert.equal(fc1st.stages.find(s => s.id === 'ulga').months, 6);
+
+  // Mały ZUS Plus disqualified when prior revenue > 120 000 zł
+  const fcHigh = calc.buildLadderForecast({ startDate: '2026-01-01', monthlyRevenueGrosze: 1_500_000, mzpPrevRevenueGrosze: 18_000_000 });
+  assert.equal(fcHigh.canMzp, false);
+  assert.equal(fcHigh.stages.find(s => s.id === 'maly_zus_plus').active, false);
+  assert.equal(fcHigh.stages.find(s => s.id === 'maly_zus_plus').skipReason, 'revenue_over_120k');
+
+  // CSV export BOM & formula injection guard (R190)
+  assert.equal(calc.escapeCsvCell('=CMD()'), "'=CMD()");
+  assert.equal(calc.escapeCsvCell('+1+1'), "'+1+1");
+  const csv = calc.buildForecastCsv(fc1st);
+  assert.ok(csv.startsWith('\uFEFF'));
 });
 
 test('one portable file with same version and full license', () => {
@@ -107,9 +158,9 @@ test('Help distinguishes browser and installed updates from fixed offline files'
     assert.ok(t.updates.includes(t.checkUpdate) && t.downloadHelp.includes('HTML'));
     assert.ok(t.updates && t.browserUpdates && t.updates !== t.browserUpdates && t.fixedVersion.includes('HTML'));
   }
-  assert.equal(messages['zh-TW'].checkUpdate,'檢查更新並安裝');
+  assert.equal(messages.pl.checkUpdate, 'Sprawdź i zainstaluj aktualizację');
   assert.match(page, /<dialog\b(?:(?!<\/dialog>)[\s\S])*id="update"/);
-  assert.match(messages['zh-TW'].fixedVersion, /即使連網也不會自動更新/);
+  assert.match(messages.pl.fixedVersion, /nigdy nie aktualizuje się sam/);
 });
 
 test('a download keeps the blank HTML for the displayed release', async () => {
@@ -180,7 +231,8 @@ test('only a click checks for updates and work in progress prevents a reload', a
       port.postMessage(10);
     }};
     const navigator = {standalone:true,serviceWorker:{controller:active,register:async () => ({}), ready:Promise.resolve({active})}};
-    runInNewContext(read('site.js'), {document, navigator, messages, RELEASE:'v009', count:busy ? 1 : 0,
+    runInNewContext(read('site.js'), {document, navigator, messages, RELEASE:'v009',
+      window: { __hasUnsavedWork: () => busy },
       matchLanguage:() => null, URLSearchParams, MessageChannel, setTimeout, clearTimeout,
       location:{protocol:'https:', search:'', reload:() => reloads++}});
     assert.equal(hint.dataset.text,'updates');
@@ -202,7 +254,7 @@ test('reserve extra space below the top inset', () => {
 
 test('localized public directory names', t => {
   const names = JSON.parse(read('tools/directory-names.json'));
-  assert.deepEqual(Object.keys(names).sort(), Object.keys(messages).sort());
+  assert.equal(Object.keys(names).length, 18);
   if (Object.values(names).every(name => name === '')) {
     return t.skip('Starter only. Fill all 18 names in tools/directory-names.json before publishing.');
   }

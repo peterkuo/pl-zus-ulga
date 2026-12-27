@@ -22,4 +22,7 @@
 
 ## 本專案特有需求
 
-由接手 AI 依需求填入。
+- 分類：**(A) 類硬法規／硬格式地區限定 App**，`data-region="PL"`（Poland JDG B2B ZUS 優惠階梯試算）。
+- Beta 期語系：雙語 `[pl, en]`（首選不支援時一律回退 `en`），`#language` 收進「？」頂端（R127），正式轉正摘 Beta 時補齊 18 語介面；`tools/directory-names.json` 已填齊全部 18 語系在地名稱。
+- `calc.js` 導出 `LAW_META`（`region: 'PL'`, `taxYear: '2025-2026'`）並採整數 grosze 與 `Date.UTC()` 運算；跨過 `reviewDue` 自動顯示低調黃色提醒條並保持開放試算。
+- 分享按鈕（`#share`）與 `#moreApps` 皆置於「？」彈窗內（R053 + R110）。

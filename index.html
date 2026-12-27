@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="PL">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="pl-zus-ulga — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Poland JDG B2B social security progression forecast: Ulga na start (6m, health only) to Preferencyjny ZUS (24m), Mały ZUS Plus, and Duży ZUS. 100% local and offline.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="pl-zus-ulga">
-  <meta property="og:description" content="pl-zus-ulga — a simple offline counter for phones, tablets and desktops.">
-  <title>pl-zus-ulga</title>
+  <meta property="og:title" content="PL B2B ZUS Relief Ladder">
+  <meta property="og:description" content="Forecast Polish JDG monthly ZUS costs across Ulga na start, Preferencyjny ZUS, Mały ZUS Plus, and Duży ZUS offline.">
+  <title>PL B2B ZUS Relief Ladder</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -24,19 +25,213 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
-    <header>
-      <strong dir="ltr">pl-zus-ulga</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+  <main data-region="PL">
+    <header class="app-header">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle" data-text="appTitle">PL B2B ZUS Relief Ladder</strong>
+          <span class="region-pill" dir="ltr">PL</span>
+        </div>
+        <small class="meta-ver" dir="ltr"><span id="version"></span> · Beta <span class="byline">by TaiOne</span></small>
+      </div>
+      <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="lawReviewBanner" class="review-banner" role="status" hidden>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+      <span data-text="lawReviewBanner">ZUS statutory rates shown are for 2025–2026. Check the latest official ZUS announcement for newer rates; forecast remains open.</span>
+    </div>
+
+    <nav class="mobile-tabs" role="tablist" aria-label="Views">
+      <button id="tabForecast" type="button" role="tab" aria-selected="true" aria-controls="panelForecast" data-text="tabForecast">Forecast</button>
+      <button id="tabInputs" type="button" role="tab" aria-selected="false" aria-controls="panelInputs" data-text="tabInputs">Parameters</button>
+      <button id="tabSchedule" type="button" role="tab" aria-selected="false" aria-controls="panelSchedule" data-text="tabSchedule">Schedule</button>
+    </nav>
+
+    <div class="workspace">
+      <section id="panelInputs" class="panel panel-inputs" aria-labelledby="tabInputs">
+        <div class="card">
+          <div class="field">
+            <div class="label-row">
+              <label for="startDate" class="field-label" data-text="startDateLabel">JDG start date</label>
+              <span class="region-note" data-text="regionTag">Poland JDG (2025–2026)</span>
+            </div>
+            <input id="startDate" type="date" size="1" value="2026-01-02" dir="ltr">
+            <div class="chip-row" role="group" aria-label="Start date presets">
+              <button id="presetFirstDay" type="button" class="chip-btn" data-text="presetFirstDay">1st of mo</button>
+              <button id="presetSecondDay" type="button" class="chip-btn" data-text="presetSecondDay">2nd (+1 mo)</button>
+              <button id="presetToday" type="button" class="chip-btn" data-text="presetToday">Today</button>
+            </div>
+            <p id="bonusHint" class="field-hint"></p>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-text="taxFormLabel">Taxation form (for Zdrowotna)</span>
+            <div class="seg-grid" role="group" aria-label="Taxation form">
+              <button id="taxRyczalt" type="button" class="seg-btn" data-tax="ryczalt" aria-pressed="true" data-text="taxRyczalt">Ryczałt</button>
+              <button id="taxSkala" type="button" class="seg-btn" data-tax="skala" aria-pressed="false" data-text="taxSkala">Skala 12/32%</button>
+              <button id="taxLiniowy" type="button" class="seg-btn" data-tax="liniowy" aria-pressed="false" data-text="taxLiniowy">Liniowy 19%</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="monthlyRevenue" class="field-label" data-text="monthlyRevenueLabel">Monthly revenue (netto, PLN)</label>
+            <div class="input-unit-wrap">
+              <input id="monthlyRevenue" type="text" inputmode="decimal" size="1" value="9500" autocomplete="off" dir="ltr">
+              <span class="unit-tag" dir="ltr">zł/mo</span>
+            </div>
+          </div>
+
+          <div id="costsField" class="field" hidden>
+            <label for="monthlyCosts" class="field-label" data-text="monthlyCostsLabel">Monthly business costs (PLN)</label>
+            <div class="input-unit-wrap">
+              <input id="monthlyCosts" type="text" inputmode="decimal" size="1" value="1200" autocomplete="off" dir="ltr">
+              <span class="unit-tag" dir="ltr">zł/mo</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-text="presetsLabel">Quick B2B scenarios</span>
+            <div class="chip-row" role="group" aria-label="Scenario presets">
+              <button id="presetStarter" type="button" class="chip-btn" data-text="presetStarter">9 500 zł · 4 stages</button>
+              <button id="presetIt" type="button" class="chip-btn" data-text="presetIt">15 000 zł · IT B2B</button>
+              <button id="presetHigh" type="button" class="chip-btn" data-text="presetHigh">26 000 zł · High</button>
+            </div>
+          </div>
+
+          <label class="check-row" for="includeChorobowa">
+            <input id="includeChorobowa" type="checkbox" checked>
+            <span data-text="chorobowaLabel">Voluntary sickness insurance (Chorobowe 2.45%)</span>
+          </label>
+        </div>
+
+        <details id="exceptionsDetails" class="card details-card">
+          <summary data-text="exceptionsSummary">Exceptions &amp; Mały ZUS Plus</summary>
+          <div class="details-body">
+            <label class="check-row" for="skipUlga">
+              <input id="skipUlga" type="checkbox">
+              <span data-text="skipUlgaLabel">Skip Ulga na start (start on Preferencyjny)</span>
+            </label>
+            <label class="check-row" for="priorJdg60m">
+              <input id="priorJdg60m" type="checkbox">
+              <span data-text="priorJdgLabel">Had JDG business within last 60 months</span>
+            </label>
+            <label class="check-row" for="formerEmployer">
+              <input id="formerEmployer" type="checkbox">
+              <span data-text="formerEmployerLabel">Same tasks for former employer (last/current yr)</span>
+            </label>
+            <label class="check-row" for="mzpEnabled">
+              <input id="mzpEnabled" type="checkbox" checked>
+              <span data-text="mzpEnabledLabel">Include Mały ZUS Plus (up to 36 mo if ≤ 120k zł/yr)</span>
+            </label>
+            <div class="mzp-grid">
+              <div class="field">
+                <label for="mzpPrevRevenue" class="field-label" data-text="mzpPrevRevLabel">Prior-year revenue (PLN)</label>
+                <div class="input-unit-wrap">
+                  <input id="mzpPrevRevenue" type="text" inputmode="decimal" size="1" value="114000" autocomplete="off" dir="ltr">
+                  <span class="unit-tag" dir="ltr">zł</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="mzpPrevIncome" class="field-label" data-text="mzpPrevIncLabel">Prior-year net profit (PLN)</label>
+                <div class="input-unit-wrap">
+                  <input id="mzpPrevIncome" type="text" inputmode="decimal" size="1" value="84000" autocomplete="off" dir="ltr">
+                  <span class="unit-tag" dir="ltr">zł</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="mzpPrevDays" class="field-label" data-text="mzpPrevDaysLabel">Active days last year</label>
+                <input id="mzpPrevDays" type="number" inputmode="numeric" size="1" min="1" max="366" value="365" dir="ltr">
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="action-row">
+          <button id="loadSampleBtn" type="button" class="btn-secondary" data-text="loadSample">Load sample</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="resetBtn">Reset</button>
+        </div>
+      </section>
+
+      <div class="right-col">
+        <section id="panelForecast" class="panel panel-forecast is-active" aria-labelledby="tabForecast">
+          <div class="card hero-card" aria-live="polite">
+            <div class="hero-top">
+              <span id="heroStagePill" class="stage-pill">Ulga na start</span>
+              <div class="month-stepper">
+                <button id="monthPrev" type="button" class="step-btn" aria-label="Previous month">‹</button>
+                <span id="inspectMonthLabel" class="inspect-label tabular" dir="ltr">M1 · 2026-01</span>
+                <button id="monthNext" type="button" class="step-btn" aria-label="Next month">›</button>
+                <button id="monthTodayBtn" type="button" class="chip-btn" data-text="monthTodayBtn">Current</button>
+              </div>
+            </div>
+
+            <div class="hero-metric-row">
+              <output id="heroTotal" class="hero-total tabular" dir="ltr">498,35 zł</output>
+              <span id="heroSubMeta" class="hero-sub"></span>
+            </div>
+
+            <div class="breakdown-grid">
+              <div class="bd-cell">
+                <span class="bd-label" data-text="bdSocial">Social ZUS</span>
+                <strong id="bdSocial" class="bd-val tabular" dir="ltr">0,00 zł</strong>
+              </div>
+              <div class="bd-cell">
+                <span class="bd-label" data-text="bdHealth">Health (Zdrowotna)</span>
+                <strong id="bdHealth" class="bd-val tabular" dir="ltr">498,35 zł</strong>
+              </div>
+              <div class="bd-cell bd-cell-accent">
+                <span class="bd-label" data-text="bdSavings">72m savings vs Duży ZUS</span>
+                <strong id="bdSavings" class="bd-val tabular" dir="ltr">0,00 zł</strong>
+              </div>
+            </div>
+
+            <p id="socialBreakLine" class="social-break tabular"></p>
+            <div id="nextJumpStrip" class="next-jump">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-8"/><path d="M16 7h4v4"/></svg>
+              <span id="nextJumpText"></span>
+            </div>
+          </div>
+
+          <div class="card ladder-card">
+            <div class="ladder-head">
+              <h1 class="card-title" data-text="ladderTitle">6-Year Relief Ladder (72 months)</h1>
+              <span id="ladderSummaryMeta" class="muted tabular" dir="ltr"></span>
+            </div>
+            <div id="ladderTrack" class="ladder-track" aria-hidden="true"></div>
+            <ol id="stageList" class="stage-list"></ol>
+          </div>
+
+          <p id="resultDisclaimer" class="disclaimer" data-text="disclaimer"></p>
+        </section>
+
+        <section id="panelSchedule" class="panel panel-schedule" aria-labelledby="tabSchedule">
+          <details id="scheduleDetails" class="card details-card schedule-card">
+            <summary id="scheduleSummary" data-text="scheduleTitle">Cost Schedule &amp; Export (CSV / A4)</summary>
+            <div class="details-body schedule-body">
+              <div class="schedule-toolbar">
+                <div class="view-switch" role="group" aria-label="Schedule view">
+                  <button id="viewAnnualBtn" type="button" class="chip-btn" aria-pressed="true" data-text="viewAnnual">Annual</button>
+                  <button id="viewMonthlyBtn" type="button" class="chip-btn" aria-pressed="false" data-text="viewMonthly">72 Months</button>
+                </div>
+                <div class="toolbar-actions">
+                  <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Export CSV</button>
+                  <button id="printBtn" type="button" class="btn-primary" data-text="printA4">Print A4</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table id="scheduleTable" class="schedule-table">
+                  <thead id="scheduleHead"></thead>
+                  <tbody id="scheduleBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </section>
+      </div>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
     <form method="dialog">
       <h2 id="guide" data-text="help">Help</h2>
@@ -47,6 +242,8 @@
       <select id="language" aria-label="Language"></select>
     </div>
     <button id="share" type="button" data-text="share">Share</button>
+    <p class="help-intro" data-text="helpIntro"></p>
+    <p class="help-disclaimer" data-text="helpDisclaimer"></p>
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
     <p data-text="browserUpdates"></p>
@@ -77,6 +274,7 @@
       </div>
     </footer>
   </dialog>
+
   <div id="toast" popover="manual" role="status" aria-live="polite"></div>
 </body>
 </html>

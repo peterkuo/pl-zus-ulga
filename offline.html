@@ -1,104 +1,1081 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="PL">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="pl-zus-ulga — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Poland JDG B2B social security progression forecast: Ulga na start (6m, health only) to Preferencyjny ZUS (24m), Mały ZUS Plus, and Duży ZUS. 100% local and offline.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="pl-zus-ulga">
-  <meta property="og:description" content="pl-zus-ulga — a simple offline counter for phones, tablets and desktops.">
-  <title>pl-zus-ulga</title>
+  <meta property="og:title" content="PL B2B ZUS Relief Ladder">
+  <meta property="og:description" content="Forecast Polish JDG monthly ZUS costs across Ulga na start, Preferencyjny ZUS, Mały ZUS Plus, and Duży ZUS offline.">
+  <title>PL B2B ZUS Relief Ladder</title>
   <meta name="robots" content="noindex">
   <style>
-:root { --bg:#f5f3ec; --surface:#fffef9; --ink:#2c382f; --accent:#345747; --line:#e5e5dc; --radius:12px; --tap-min:44px; font: 100%/1.5 system-ui,sans-serif; background:var(--bg); color:var(--ink) }
-* { box-sizing:border-box }
-[hidden] { display: none !important; }
-/* Keep the backdrop full-bleed and the header below the upper blur. */
-:root { --top-gap: 40px }
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --surface-alt: #ebe8dd;
+  --ink: #232d26;
+  --muted: #56635a;
+  --accent: #2b5544;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6efe9;
+  --s1: #2b5544;
+  --s2: #4b7361;
+  --s3: #8c6a2b;
+  --s4: #6a4c42;
+  --warn: #8a5612;
+  --warn-bg: #fbf1de;
+  --warn-line: #e4c88c;
+  --line: #dedcd0;
+  --radius: 12px;
+  --tap-min: 44px;
+  --top-gap: 32px;
+  font: 100%/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
 @supports (height: 1svh) {
-  :root { --top-gap: clamp(40px,6svh,72px) }
+  :root { --top-gap: clamp(24px, 4svh, 52px); }
 }
 @media (max-width: 600px) {
-  :root { --top-gap: 12px }
+  :root { --top-gap: 10px; }
 }
 @media (max-height: 500px) {
-  :root { --top-gap: 28px }
+  :root { --top-gap: 14px; }
 }
-body { margin:0; padding:calc(env(safe-area-inset-top,0px) + var(--top-gap)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)); min-height:100vh; min-height:100dvh; display:grid; justify-items:center }
-main { width:min(100%,44rem); min-width:0; display:grid; grid-template-rows:auto 1fr auto auto; gap:clamp(10px,2vh,24px) }
-header,form,section { display:flex; gap:10px; align-items:center; justify-content:space-between }
-strong { overflow-wrap:anywhere }
-header small { margin-inline-end:auto; user-select:text; -webkit-user-select:text; pointer-events:auto; white-space:nowrap }
-button,select,#offline { min-width:44px; min-height:46px; font:inherit; border:0; border-radius:12px; background:#e5e5dc; color:inherit; padding:8px; cursor:pointer; touch-action:manipulation }
-select { max-width:35%; font-size:1rem }
-#language { min-width:min(7.4rem,100%); max-width:100%; white-space:nowrap }
-.lang-row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:.75rem }
-.lang-row label { font-weight:600; flex:0 0 auto }
-.lang-row #language { flex:1 1 auto; min-width:min(7.4rem,100%); max-width:100% }
-button:active { filter:brightness(.88) }
-:focus-visible { outline:3px solid #246454; outline-offset:2px }
-output { place-self:center; font:500 clamp(2rem,14vmin,7rem)/1.2 system-ui; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; max-width:100% }
-section button { flex:1; font-size:2.5rem; min-height:clamp(64px,17vh,160px) }
-#add { background:#345747; color:white }
-dialog { color:inherit; width:min(92vw,28rem); max-height:86dvh; overflow:auto; border:0; border-radius:18px; background:#fffef9; padding:20px }
-dialog::backdrop { background:#262d294d }
-h2 { margin:0 }
-h3 { margin-bottom:.25rem }
-p { margin-top:.25rem }
-#share { display:block; width:100%; margin-top:.75rem; background:var(--line,#e5e5dc); overflow-wrap:anywhere }
-#offline { display:block; margin-top:1rem; text-align:center }
-footer { border-top:1px solid #d3d3c9; margin-top:1.5rem; padding-top:1rem; font-size:.92rem }
-.footer-links { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem }
-.footer-links a { min-height:44px; display:inline-flex; align-items:center }
-footer a,summary { color:#345747; cursor:pointer }
-pre { white-space:pre-wrap; overflow-wrap:anywhere }
 
-#update[hidden] { display: none }
-#update { max-width:100%; padding:8px 12px; border-radius:10px; background:#e5e5dc; overflow-wrap:anywhere }
-#update:disabled { opacity:.6 }
-#updateStatus:not(:empty) { display:block; margin-block:6px; font-size:.94rem }
-#offline { overflow-wrap:anywhere }
+* { box-sizing: border-box; }
+.tabular { font-variant-numeric: tabular-nums; }
 
-/* Keep the release chooser inside Help. Allow long labels and large text. */
-#versions { margin-block:1rem; border-block:1px solid var(--line,#d3d3c9); overflow-wrap:anywhere }
-#versions summary { display:list-item; margin:0; padding-block:12px; min-height:46px; font-weight:600; cursor:pointer }
-#versions[open] { padding-bottom:10px }
-#versions p { margin:6px 0 12px; font-size:.94rem; line-height:1.5 }
-.current-version { font-weight:600 }
-#pastVersions { list-style:none; padding:0; margin:0 }
-#pastVersions li { display:flex; align-items:center; gap:6px; padding:8px 0; border-top:1px solid var(--line,#d3d3c9); flex-wrap:wrap }
-#pastVersions div { flex:1 0 6rem; font-weight:600; font-variant-numeric:tabular-nums }
-#pastVersions time { display:block; font-weight:400; font-size:.85rem; color:var(--soft,inherit) }
-#pastVersions a,#allVersions { display:flex; align-items:center; justify-content:center; font:inherit; color:inherit; background:var(--line,#e5e5dc); text-decoration:none; padding:8px 12px; border-radius:12px; min-width:48px; min-height:44px; text-align:center; touch-action:manipulation }
-#pastVersions span { display:flex; flex-wrap:wrap; gap:6px; flex:2 0 max-content; max-width:100% }
-#pastVersions a { flex:1 0 auto; min-width:4rem; max-width:100%; overflow-wrap:break-word }
-#allVersions { width:100%; margin-top:4px; cursor:pointer }
-#versions [hidden] { display:none }
-#versions :focus-visible { outline:2px solid currentColor; outline-offset:-2px }
-#pastVersions a:active { opacity:.72 }
-#toast { display:none; position:fixed; inset:max(14px,env(safe-area-inset-top,0px)) auto auto 50%; transform:translateX(-50%); margin:0; padding:10px 16px; border:0; border-radius:999px; background:var(--ink); color:var(--surface); font-size:.94rem; max-width:min(92vw,24rem); text-align:center; box-shadow:0 6px 20px #0003; pointer-events:none; opacity:0; transition:opacity .18s ease }
-#toast:popover-open, #toast.show { display:block; opacity:1 }
+@media screen {
+  [hidden] { display: none !important; }
+}
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+           max(14px, env(safe-area-inset-right))
+           max(20px, env(safe-area-inset-bottom))
+           max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+}
+
+main {
+  width: min(100%, 72rem);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.title-row strong {
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.region-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+
+.meta-ver {
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+  user-select: text;
+}
+.byline { opacity: 0.85; }
+
+button, select, input, #offline {
+  font: inherit;
+  color: inherit;
+}
+
+button, select, #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:active { filter: brightness(0.93); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+#help {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.review-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  color: var(--warn);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.ico {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mobile-tabs {
+  display: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mobile-tabs button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 6px;
+}
+
+.mobile-tabs button[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 390px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.panel-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+.right-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+.panel-forecast, .panel-schedule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.field-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.region-note {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.field-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+input[type="date"],
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap-min);
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+
+.input-unit-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.input-unit-wrap input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.unit-tag {
+  flex: 0 0 auto;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0 4px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip-btn {
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.chip-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.seg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.seg-btn {
+  padding: 8px 6px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  text-align: center;
+  line-height: 1.25;
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap-min);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.check-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  accent-color: var(--accent);
+}
+
+.details-card {
+  padding: 0;
+  gap: 0;
+}
+
+.details-card summary {
+  list-style: none;
+  padding: 12px 16px;
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.details-card summary::after {
+  content: '+';
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.details-card[open] summary::after {
+  content: '−';
+}
+
+.details-body {
+  padding: 4px 16px 14px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.mzp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Hero card */
+.hero-card { gap: 10px; }
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stage-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.stage-pill[data-stage="preferencyjny"] { background: #e8f0ec; color: #365c4b; }
+.stage-pill[data-stage="maly_zus_plus"] { background: #f8efdc; color: #7e5715; }
+.stage-pill[data-stage="duzy_zus"] { background: #f3e8e4; color: #6a4236; }
+
+.month-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.inspect-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  min-width: 7.4rem;
+  text-align: center;
+}
+
+.hero-metric-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hero-total {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.hero-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bd-cell {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-width: 0;
+}
+
+.bd-cell-accent {
+  background: var(--accent-soft);
+  border-color: #c8dcd0;
+}
+
+.bd-label {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.bd-val {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.social-break {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.next-jump {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* 4-Stage Ladder */
+.ladder-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.muted { color: var(--muted); font-size: 0.84rem; }
+
+.ladder-track {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  gap: 2px;
+}
+
+.ladder-seg {
+  height: 100%;
+  min-width: 4px;
+}
+
+.ladder-seg[data-stage="ulga"] { background: var(--s1); }
+.ladder-seg[data-stage="preferencyjny"] { background: var(--s2); }
+.ladder-seg[data-stage="maly_zus_plus"] { background: var(--s3); }
+.ladder-seg[data-stage="duzy_zus"] { background: var(--s4); }
+
+.stage-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.stage-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.stage-item.is-current {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.stage-item.is-skipped {
+  opacity: 0.62;
+}
+
+.stage-item.is-completed {
+  opacity: 0.82;
+}
+
+.stage-item[data-clickable="true"] {
+  cursor: pointer;
+}
+
+.stage-dot {
+  width: 10px;
+  height: 28px;
+  border-radius: 999px;
+}
+
+.stage-dot[data-stage="ulga"] { background: var(--s1); }
+.stage-dot[data-stage="preferencyjny"] { background: var(--s2); }
+.stage-dot[data-stage="maly_zus_plus"] { background: var(--s3); }
+.stage-dot[data-stage="duzy_zus"] { background: var(--s4); }
+
+.stage-info {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+
+.stage-title-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.stage-name { font-weight: 700; font-size: 0.92rem; }
+.stage-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.stage-sub { font-size: 0.79rem; color: var(--muted); }
+
+.stage-cost {
+  text-align: end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+
+.stage-cost strong { font-size: 0.95rem; }
+.stage-cost small { font-size: 0.75rem; color: var(--muted); }
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.79rem;
+  color: var(--muted);
+  line-height: 1.4;
+  padding: 0 2px;
+}
+
+.schedule-body {
+  padding: 12px 16px 14px;
+  gap: 10px;
+}
+
+.schedule-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.view-switch {
+  display: flex;
+  gap: 4px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule-table th,
+.schedule-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.schedule-table th {
+  background: var(--bg);
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.schedule-table td.num,
+.schedule-table th.num {
+  text-align: end;
+}
+
+.schedule-table tr:last-child td { border-bottom: 0; }
+
+/* Dialog & Footer */
+dialog {
+  color: inherit;
+  width: min(92vw, 29rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 0;
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+dialog::backdrop { background: #262d294d; }
+dialog form { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+h2 { margin: 0; }
+h3 { margin: 1rem 0 .25rem; font-size: 0.96rem; }
+p { margin-top: .35rem; }
+
+.lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: .85rem;
+}
+.lang-row label { font-weight: 600; flex: 0 0 auto; }
+.lang-row #language {
+  flex: 1 1 auto;
+  min-width: min(7.4rem, 100%);
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+#share { display: block; width: 100%; margin-top: .75rem; background: var(--surface-alt); }
+.help-intro, .help-disclaimer { font-size: 0.88rem; line-height: 1.48; color: var(--muted); }
+.help-disclaimer { padding: 8px 10px; border-radius: 9px; background: var(--bg); border: 1px solid var(--line); }
+
+#offline { display: block; margin-top: 1rem; text-align: center; text-decoration: none; font-weight: 600; }
+#update[hidden] { display: none; }
+#update { width: 100%; margin-top: .75rem; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: .9rem; }
+
+footer { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: .9rem; font-size: .9rem; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+footer a, summary { color: var(--accent); cursor: pointer; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 44px; font-weight: 600; }
+#versions[open] { padding-bottom: 10px; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; background: var(--surface-alt); text-decoration: none; padding: 8px 12px; border-radius: 10px; min-width: 48px; min-height: 44px; }
+#versions [hidden] { display: none; }
+
+#toast {
+  display: none;
+  position: fixed;
+  inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: .9rem;
+  max-width: min(92vw, 24rem);
+  text-align: center;
+  box-shadow: 0 6px 20px #0003;
+  opacity: 0;
+  transition: opacity .18s ease;
+  z-index: 9999;
+}
+#toast:popover-open, #toast.show { display: inline-flex; align-items: center; gap: 10px; opacity: 1; }
+.toast-undo {
+  min-height: 36px;
+  min-width: 44px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffffff26;
+  color: var(--surface);
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+/* Mobile semantic tabs <= 860px */
+@media (max-width: 860px) {
+  .mobile-tabs { display: grid; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .panel { display: none; }
+  .panel.is-active { display: grid; }
+  .breakdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bd-cell-accent { grid-column: 1 / -1; }
+  .mzp-grid { grid-template-columns: minmax(0, 1fr); }
+  .schedule-card summary { display: none; }
+  .schedule-body { border-top: 0; padding-top: 14px; }
+}
+
+@media (max-width: 480px) {
+  .title-row strong { font-size: 0.98rem; }
+  .meta-ver { font-size: 0.75rem; }
+  .seg-btn { font-size: 0.78rem; padding: 8px 4px; }
+  .stage-item { grid-template-columns: auto minmax(0, 1fr); padding: 8px 10px; }
+  .stage-cost { grid-column: 2; text-align: start; display: flex; align-items: baseline; gap: 8px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* A4 Formal Print Mode (R132 / R161) */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; padding: 0; }
+  main { width: 100%; gap: 10px; }
+  [hidden]:not(.panel), .mobile-tabs, #help, .action-row, .chip-row, .toolbar-actions, dialog, #toast { display: none !important; }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .panel, .panel[hidden] { display: grid !important; }
+  .card { break-inside: avoid; border-color: #bbb; background: #fff; padding: 10px 12px; }
+  .stage-item.is-current { box-shadow: none; border-color: #333; }
 }
 </style>
 </head>
 <body>
-  <main>
-    <header>
-      <strong dir="ltr">pl-zus-ulga</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+  <main data-region="PL">
+    <header class="app-header">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle" data-text="appTitle">PL B2B ZUS Relief Ladder</strong>
+          <span class="region-pill" dir="ltr">PL</span>
+        </div>
+        <small class="meta-ver" dir="ltr"><span id="version"></span> · Beta <span class="byline">by TaiOne</span></small>
+      </div>
+      <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="lawReviewBanner" class="review-banner" role="status" hidden>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+      <span data-text="lawReviewBanner">ZUS statutory rates shown are for 2025–2026. Check the latest official ZUS announcement for newer rates; forecast remains open.</span>
+    </div>
+
+    <nav class="mobile-tabs" role="tablist" aria-label="Views">
+      <button id="tabForecast" type="button" role="tab" aria-selected="true" aria-controls="panelForecast" data-text="tabForecast">Forecast</button>
+      <button id="tabInputs" type="button" role="tab" aria-selected="false" aria-controls="panelInputs" data-text="tabInputs">Parameters</button>
+      <button id="tabSchedule" type="button" role="tab" aria-selected="false" aria-controls="panelSchedule" data-text="tabSchedule">Schedule</button>
+    </nav>
+
+    <div class="workspace">
+      <section id="panelInputs" class="panel panel-inputs" aria-labelledby="tabInputs">
+        <div class="card">
+          <div class="field">
+            <div class="label-row">
+              <label for="startDate" class="field-label" data-text="startDateLabel">JDG start date</label>
+              <span class="region-note" data-text="regionTag">Poland JDG (2025–2026)</span>
+            </div>
+            <input id="startDate" type="date" size="1" value="2026-01-02" dir="ltr">
+            <div class="chip-row" role="group" aria-label="Start date presets">
+              <button id="presetFirstDay" type="button" class="chip-btn" data-text="presetFirstDay">1st of mo</button>
+              <button id="presetSecondDay" type="button" class="chip-btn" data-text="presetSecondDay">2nd (+1 mo)</button>
+              <button id="presetToday" type="button" class="chip-btn" data-text="presetToday">Today</button>
+            </div>
+            <p id="bonusHint" class="field-hint"></p>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-text="taxFormLabel">Taxation form (for Zdrowotna)</span>
+            <div class="seg-grid" role="group" aria-label="Taxation form">
+              <button id="taxRyczalt" type="button" class="seg-btn" data-tax="ryczalt" aria-pressed="true" data-text="taxRyczalt">Ryczałt</button>
+              <button id="taxSkala" type="button" class="seg-btn" data-tax="skala" aria-pressed="false" data-text="taxSkala">Skala 12/32%</button>
+              <button id="taxLiniowy" type="button" class="seg-btn" data-tax="liniowy" aria-pressed="false" data-text="taxLiniowy">Liniowy 19%</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="monthlyRevenue" class="field-label" data-text="monthlyRevenueLabel">Monthly revenue (netto, PLN)</label>
+            <div class="input-unit-wrap">
+              <input id="monthlyRevenue" type="text" inputmode="decimal" size="1" value="9500" autocomplete="off" dir="ltr">
+              <span class="unit-tag" dir="ltr">zł/mo</span>
+            </div>
+          </div>
+
+          <div id="costsField" class="field" hidden>
+            <label for="monthlyCosts" class="field-label" data-text="monthlyCostsLabel">Monthly business costs (PLN)</label>
+            <div class="input-unit-wrap">
+              <input id="monthlyCosts" type="text" inputmode="decimal" size="1" value="1200" autocomplete="off" dir="ltr">
+              <span class="unit-tag" dir="ltr">zł/mo</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-text="presetsLabel">Quick B2B scenarios</span>
+            <div class="chip-row" role="group" aria-label="Scenario presets">
+              <button id="presetStarter" type="button" class="chip-btn" data-text="presetStarter">9 500 zł · 4 stages</button>
+              <button id="presetIt" type="button" class="chip-btn" data-text="presetIt">15 000 zł · IT B2B</button>
+              <button id="presetHigh" type="button" class="chip-btn" data-text="presetHigh">26 000 zł · High</button>
+            </div>
+          </div>
+
+          <label class="check-row" for="includeChorobowa">
+            <input id="includeChorobowa" type="checkbox" checked>
+            <span data-text="chorobowaLabel">Voluntary sickness insurance (Chorobowe 2.45%)</span>
+          </label>
+        </div>
+
+        <details id="exceptionsDetails" class="card details-card">
+          <summary data-text="exceptionsSummary">Exceptions &amp; Mały ZUS Plus</summary>
+          <div class="details-body">
+            <label class="check-row" for="skipUlga">
+              <input id="skipUlga" type="checkbox">
+              <span data-text="skipUlgaLabel">Skip Ulga na start (start on Preferencyjny)</span>
+            </label>
+            <label class="check-row" for="priorJdg60m">
+              <input id="priorJdg60m" type="checkbox">
+              <span data-text="priorJdgLabel">Had JDG business within last 60 months</span>
+            </label>
+            <label class="check-row" for="formerEmployer">
+              <input id="formerEmployer" type="checkbox">
+              <span data-text="formerEmployerLabel">Same tasks for former employer (last/current yr)</span>
+            </label>
+            <label class="check-row" for="mzpEnabled">
+              <input id="mzpEnabled" type="checkbox" checked>
+              <span data-text="mzpEnabledLabel">Include Mały ZUS Plus (up to 36 mo if ≤ 120k zł/yr)</span>
+            </label>
+            <div class="mzp-grid">
+              <div class="field">
+                <label for="mzpPrevRevenue" class="field-label" data-text="mzpPrevRevLabel">Prior-year revenue (PLN)</label>
+                <div class="input-unit-wrap">
+                  <input id="mzpPrevRevenue" type="text" inputmode="decimal" size="1" value="114000" autocomplete="off" dir="ltr">
+                  <span class="unit-tag" dir="ltr">zł</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="mzpPrevIncome" class="field-label" data-text="mzpPrevIncLabel">Prior-year net profit (PLN)</label>
+                <div class="input-unit-wrap">
+                  <input id="mzpPrevIncome" type="text" inputmode="decimal" size="1" value="84000" autocomplete="off" dir="ltr">
+                  <span class="unit-tag" dir="ltr">zł</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="mzpPrevDays" class="field-label" data-text="mzpPrevDaysLabel">Active days last year</label>
+                <input id="mzpPrevDays" type="number" inputmode="numeric" size="1" min="1" max="366" value="365" dir="ltr">
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="action-row">
+          <button id="loadSampleBtn" type="button" class="btn-secondary" data-text="loadSample">Load sample</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="resetBtn">Reset</button>
+        </div>
+      </section>
+
+      <div class="right-col">
+        <section id="panelForecast" class="panel panel-forecast is-active" aria-labelledby="tabForecast">
+          <div class="card hero-card" aria-live="polite">
+            <div class="hero-top">
+              <span id="heroStagePill" class="stage-pill">Ulga na start</span>
+              <div class="month-stepper">
+                <button id="monthPrev" type="button" class="step-btn" aria-label="Previous month">‹</button>
+                <span id="inspectMonthLabel" class="inspect-label tabular" dir="ltr">M1 · 2026-01</span>
+                <button id="monthNext" type="button" class="step-btn" aria-label="Next month">›</button>
+                <button id="monthTodayBtn" type="button" class="chip-btn" data-text="monthTodayBtn">Current</button>
+              </div>
+            </div>
+
+            <div class="hero-metric-row">
+              <output id="heroTotal" class="hero-total tabular" dir="ltr">498,35 zł</output>
+              <span id="heroSubMeta" class="hero-sub"></span>
+            </div>
+
+            <div class="breakdown-grid">
+              <div class="bd-cell">
+                <span class="bd-label" data-text="bdSocial">Social ZUS</span>
+                <strong id="bdSocial" class="bd-val tabular" dir="ltr">0,00 zł</strong>
+              </div>
+              <div class="bd-cell">
+                <span class="bd-label" data-text="bdHealth">Health (Zdrowotna)</span>
+                <strong id="bdHealth" class="bd-val tabular" dir="ltr">498,35 zł</strong>
+              </div>
+              <div class="bd-cell bd-cell-accent">
+                <span class="bd-label" data-text="bdSavings">72m savings vs Duży ZUS</span>
+                <strong id="bdSavings" class="bd-val tabular" dir="ltr">0,00 zł</strong>
+              </div>
+            </div>
+
+            <p id="socialBreakLine" class="social-break tabular"></p>
+            <div id="nextJumpStrip" class="next-jump">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-8"/><path d="M16 7h4v4"/></svg>
+              <span id="nextJumpText"></span>
+            </div>
+          </div>
+
+          <div class="card ladder-card">
+            <div class="ladder-head">
+              <h1 class="card-title" data-text="ladderTitle">6-Year Relief Ladder (72 months)</h1>
+              <span id="ladderSummaryMeta" class="muted tabular" dir="ltr"></span>
+            </div>
+            <div id="ladderTrack" class="ladder-track" aria-hidden="true"></div>
+            <ol id="stageList" class="stage-list"></ol>
+          </div>
+
+          <p id="resultDisclaimer" class="disclaimer" data-text="disclaimer"></p>
+        </section>
+
+        <section id="panelSchedule" class="panel panel-schedule" aria-labelledby="tabSchedule">
+          <details id="scheduleDetails" class="card details-card schedule-card">
+            <summary id="scheduleSummary" data-text="scheduleTitle">Cost Schedule &amp; Export (CSV / A4)</summary>
+            <div class="details-body schedule-body">
+              <div class="schedule-toolbar">
+                <div class="view-switch" role="group" aria-label="Schedule view">
+                  <button id="viewAnnualBtn" type="button" class="chip-btn" aria-pressed="true" data-text="viewAnnual">Annual</button>
+                  <button id="viewMonthlyBtn" type="button" class="chip-btn" aria-pressed="false" data-text="viewMonthly">72 Months</button>
+                </div>
+                <div class="toolbar-actions">
+                  <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Export CSV</button>
+                  <button id="printBtn" type="button" class="btn-primary" data-text="printA4">Print A4</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table id="scheduleTable" class="schedule-table">
+                  <thead id="scheduleHead"></thead>
+                  <tbody id="scheduleBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </section>
+      </div>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
     <form method="dialog">
       <h2 id="guide" data-text="help">Help</h2>
@@ -109,6 +1086,8 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere }
       <select id="language" aria-label="Language"></select>
     </div>
     <button id="share" type="button" data-text="share">Share</button>
+    <p class="help-intro" data-text="helpIntro"></p>
+    <p class="help-disclaimer" data-text="helpDisclaimer"></p>
     <p data-text="fixedVersion"></p>
     <footer>
       <p data-text="author"></p>
@@ -139,6 +1118,7 @@ SOFTWARE.</pre></details>
       </div>
     </footer>
   </dialog>
+
   <div id="toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
 const RELEASE = 'v001';
@@ -146,9 +1126,98 @@ const RELEASE = 'v001';
 <script>
 'use strict';
 
+// (A) Region-locked bilingual UI [pl, en] (Beta phase; fallback to 'en' if primary is unsupported).
 const messages = {
   "en": {
     "name": "English",
+    "appTitle": "PL B2B ZUS Relief Ladder",
+    "regionTag": "Poland JDG (2025–2026)",
+    "tabForecast": "Forecast",
+    "tabInputs": "Parameters",
+    "tabSchedule": "Schedule",
+    "lawReviewBanner": "ZUS statutory rates shown are for 2025–2026. Check the latest official ZUS announcement for newer rates; forecast remains open.",
+    "startDateLabel": "JDG start date",
+    "presetFirstDay": "1st of mo",
+    "presetSecondDay": "2nd (+1 mo)",
+    "presetToday": "Today",
+    "bonusHintYes": "Starting after the 1st grants +1 bonus partial month before the 6 full months of Ulga na start begin.",
+    "bonusHintNo": "Starting on the 1st counts this month as full month #1 of your first ZUS relief stage.",
+    "taxFormLabel": "Taxation form (for Zdrowotna)",
+    "taxRyczalt": "Ryczałt",
+    "taxSkala": "Skala 12/32%",
+    "taxLiniowy": "Liniowy 19%",
+    "monthlyRevenueLabel": "Monthly revenue (netto, PLN)",
+    "monthlyCostsLabel": "Monthly business costs (PLN)",
+    "presetsLabel": "Quick B2B scenarios",
+    "presetStarter": "9 500 zł · 4 stages",
+    "presetIt": "15 000 zł · IT B2B",
+    "presetHigh": "26 000 zł · High",
+    "chorobowaLabel": "Voluntary sickness insurance (Chorobowe 2.45%)",
+    "exceptionsSummary": "Exceptions & Mały ZUS Plus",
+    "skipUlgaLabel": "Skip Ulga na start (start on Preferencyjny)",
+    "priorJdgLabel": "Had JDG business within last 60 months",
+    "formerEmployerLabel": "Same tasks for former employer (last/current yr)",
+    "mzpEnabledLabel": "Include Mały ZUS Plus (up to 36 mo if ≤ 120k zł/yr)",
+    "mzpPrevRevLabel": "Prior-year revenue (PLN)",
+    "mzpPrevIncLabel": "Prior-year net profit (PLN)",
+    "mzpPrevDaysLabel": "Active days last year",
+    "loadSample": "Load sample",
+    "resetBtn": "Reset",
+    "undoBtn": "Undo",
+    "sampleLoaded": "Sample scenario loaded.",
+    "resetDone": "Reset to default.",
+    "undone": "Restored previous inputs.",
+    "monthPrev": "Previous month",
+    "monthNext": "Next month",
+    "monthTodayBtn": "Current",
+    "monthPrefix": "Month",
+    "projectedNote": "2026 baseline projected",
+    "bdSocial": "Social ZUS",
+    "bdHealth": "Health (Zdrowotna)",
+    "bdSavings": "72m savings vs Duży ZUS",
+    "socialBreakPrefix": "Social breakdown",
+    "nextJumpText": "Next jump in {m} mo ({ym}): {stage} (+{delta}/mo)",
+    "nextJumpDropText": "Stage change in {m} mo ({ym}): {stage} ({delta}/mo)",
+    "nextJumpNone": "Final standard stage reached (Duży ZUS).",
+    "ladderTitle": "6-Year Relief Ladder (72 months)",
+    "ladderTotalLabel": "72m total",
+    "stage_ulga": "Ulga na start",
+    "stage_preferencyjny": "Preferencyjny ZUS",
+    "stage_maly_zus_plus": "Mały ZUS Plus",
+    "stage_duzy_zus": "Duży ZUS",
+    "stageDesc_ulga": "Health insurance only · 6 full months",
+    "stageDesc_preferencyjny": "30% min. wage base · 24 full months",
+    "stageDesc_maly_zus_plus": "Income-linked base · up to 36 months",
+    "stageDesc_duzy_zus": "60% avg. wage base + Fundusz Pracy",
+    "statusActive": "Active",
+    "statusCompleted": "Completed",
+    "statusUpcoming": "Scheduled",
+    "statusSkipped": "Skipped",
+    "skip_prior_jdg_60m": "Prior JDG < 60 mo",
+    "skip_former_employer": "Former employer rule",
+    "skip_skipped_by_user": "Skipped in settings",
+    "skip_disabled": "Turned off",
+    "skip_days_under_60": "Active days < 60",
+    "skip_revenue_over_120k": "Revenue > 120 000 zł",
+    "skip_out_of_horizon": "Outside 72m window",
+    "scheduleTitle": "Cost Schedule & Export (CSV / A4)",
+    "viewAnnual": "Annual",
+    "viewMonthly": "72 Months",
+    "exportCsv": "Export CSV",
+    "printA4": "Print A4",
+    "csvExported": "CSV forecast exported.",
+    "printToast": "Opening print dialog for A4 summary…",
+    "colYear": "Year",
+    "colMonth": "Month",
+    "colStage": "Stage",
+    "colMonths": "Mo.",
+    "colSocial": "Social ZUS",
+    "colHealth": "Zdrowotna",
+    "colTotal": "Total ZUS",
+    "disclaimer": "For local estimate only. Not official legal, tax, or ZUS advice. Based on Poland ZUS 2025–2026 statutory rates (ZUS / biznes.gov.pl); verify your ZUS PUE account and accountant before filing.",
+    "helpIntro": "Forecast your Polish JDG (sole proprietorship) ZUS monthly costs across all four statutory stages: Ulga na start (6 full months, health only), Preferencyjny ZUS (24 full months, 30% min. wage), Mały ZUS Plus (up to 36 months if prior-year revenue ≤ 120 000 zł), and Duży ZUS. All calculations run 100% locally in your browser with integer grosze precision.",
+    "helpDisclaimer": "Disclaimer: For local estimate only — not official legal, tax, or ZUS advice. Statutory parameters reflect Poland ZUS 2025–2026 announcements (Zakład Ubezpieczeń Społecznych / biznes.gov.pl). Always confirm eligibility (e.g. ZUS ZZA / ZUA 7-day deadlines) on PUE ZUS.",
+    "shareSummary": "PL ZUS Ladder: {stage} · {total}/mo · 72m savings {savings}",
     "pastTitle": "Version history",
     "pastCurrent": "Current version",
     "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
@@ -174,8 +1243,8 @@ const messages = {
     "moreApps": "More apps by TaiOne ↗",
     "moreAppsAria": "More apps by TaiOne (opens in a new tab)",
     "share": "Share",
-    "shareCopied": "Link copied.",
-    "shareFailed": "Unable to share or copy the link.",
+    "shareCopied": "Forecast summary copied.",
+    "shareFailed": "Unable to share or copy the summary.",
     "clear": "Clear",
     "checkUpdate": "Check for updates and install",
     "checking": "Checking…",
@@ -183,628 +1252,135 @@ const messages = {
     "updated": "Update saved. It will apply next time you open the app.",
     "updateFailed": "Update failed. Try again when online."
   },
-  "zh-TW": {
-    "name": "繁體中文",
-    "pastTitle": "歷史版本",
-    "pastCurrent": "目前版本",
-    "pastHint": "開啟舊版會另開分頁，版本固定、設定分開保存，不影響目前版本。也可下載單檔 HTML。",
-    "openPast": "開啟",
-    "savePast": "下載",
-    "pastAll": "顯示全部版本",
-    "pastLoading": "載入中…",
-    "pastEmpty": "目前沒有可用的舊版。",
-    "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。",
-    "language": "語言",
-    "auto": "自動偵測",
-    "help": "使用說明",
-    "close": "關閉",
-    "installApple": "在 Safari 點「分享」→「加入主畫面」→「加入」。",
-    "installAndroid": "在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。",
-    "download": "下載離線版 HTML",
-    "browserUpdates": "連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。",
-    "updates": "主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。",
-    "downloadHelp": "另存目前版本為離線 HTML。下載不會更新主畫面版。要用新版，請更新後再下載。",
-    "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
-    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
-    "feedback": "回報問題／建議／敲碗",
-    "moreApps": "查看 TaiOne 的其他應用程式 ↗",
-    "moreAppsAria": "查看 TaiOne 的其他應用程式（另開分頁）",
-    "share": "分享",
-    "shareCopied": "已複製連結。",
-    "shareFailed": "無法分享或複製連結。",
-    "clear": "清除",
-    "checkUpdate": "檢查更新並安裝",
-    "checking": "檢查中…",
-    "latest": "已是最新版。",
-    "updated": "新版已下載，下次開啟時生效。",
-    "updateFailed": "更新失敗，請確認連線後再試。"
-  },
-  "zh-CN": {
-    "name": "简体中文",
-    "pastTitle": "历史版本",
-    "pastCurrent": "当前版本",
-    "pastHint": "旧版会在新标签页中打开，版本固定，设置单独保存，不影响当前版本。也可下载单个 HTML 文件。",
-    "openPast": "打开",
-    "savePast": "下载",
-    "pastAll": "显示全部版本",
-    "pastLoading": "正在加载…",
-    "pastEmpty": "暂无可用的旧版。",
-    "pastUnavailable": "加载失败。请联网后重新展开历史版本。",
-    "language": "语言",
-    "auto": "自动检测",
-    "help": "使用说明",
-    "close": "关闭",
-    "installApple": "在 Safari 中点“分享”→“添加到主屏幕”→“添加”。",
-    "installAndroid": "在 Chrome 中点按“⋮”，选择“安装”或“添加到主屏幕”，再按提示操作。",
-    "download": "下载离线版 HTML",
-    "browserUpdates": "浏览器每次打开时自动检查并更新。",
-    "updates": "主屏幕版仅在你点击“检查更新并安装”时更新，下次打开时生效。",
-    "downloadHelp": "将当前版本另存为离线 HTML。下载不会更新已安装的应用。更新后请重新下载。",
-    "fixedVersion": "离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。",
-    "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
-    "feedback": "反馈问题／建议／许愿",
-    "moreApps": "查看 TaiOne 的其他应用 ↗",
-    "moreAppsAria": "查看 TaiOne 的其他应用（在新标签页打开）",
-    "share": "分享",
-    "shareCopied": "已复制链接。",
-    "shareFailed": "无法分享或复制链接。",
-    "clear": "清除",
-    "checkUpdate": "检查更新并安装",
-    "checking": "检查中…",
-    "latest": "已是最新版。",
-    "updated": "新版已下载，下次打开时生效。",
-    "updateFailed": "更新失败，请检查网络后重试。"
-  },
-  "ja": {
-    "name": "日本語",
-    "pastTitle": "バージョン履歴",
-    "pastCurrent": "現在のバージョン",
-    "pastHint": "旧版は別のタブで開きます。自動更新はなく、設定は別に保存されます。現在の版には影響しません。HTML ファイルもダウンロードできます。",
-    "openPast": "開く",
-    "savePast": "ダウンロード",
-    "pastAll": "すべてのバージョンを表示",
-    "pastLoading": "読み込み中…",
-    "pastEmpty": "利用できる旧版はありません。",
-    "pastUnavailable": "接続を確認して履歴を開き直してください。",
-    "language": "言語",
-    "auto": "自動",
-    "help": "使い方",
-    "close": "閉じる",
-    "installApple": "Safari で「共有」→「ホーム画面に追加」→「追加」。",
-    "installAndroid": "Chrome で「⋮」をタップし、「インストール」または「ホーム画面に追加」を選んで画面の指示に従います。",
-    "download": "オフライン版 HTML を保存",
-    "browserUpdates": "ブラウザでは開くたびに更新を確認します。",
-    "updates": "インストール版は「更新を確認してインストール」を押したときだけ更新され、次回起動時に反映されます。",
-    "downloadHelp": "現在の版をオフライン用 HTML として保存します。インストール版は更新されません。更新後に再度ダウンロードしてください。",
-    "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
-    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
-    "feedback": "不具合報告・ご提案・リクエスト",
-    "moreApps": "TaiOne の他のアプリを見る ↗",
-    "moreAppsAria": "TaiOne の他のアプリを見る（新しいタブで開きます）",
-    "share": "共有",
-    "shareCopied": "リンクをコピーしました。",
-    "shareFailed": "リンクを共有またはコピーできませんでした。",
-    "clear": "クリア",
-    "checkUpdate": "更新を確認してインストール",
-    "checking": "確認中…",
-    "latest": "最新のバージョンです。",
-    "updated": "次回起動時に新しいバージョンが適用されます。",
-    "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
-  },
-  "ko": {
-    "name": "한국어",
-    "pastTitle": "버전 기록",
-    "pastCurrent": "현재 버전",
-    "pastHint": "이전 버전은 새 탭에서 열리며 자동으로 업데이트되지 않습니다. 설정은 별도로 저장되며 현재 버전에는 영향을 주지 않습니다. HTML 파일도 받을 수 있습니다.",
-    "openPast": "열기",
-    "savePast": "다운로드",
-    "pastAll": "모든 버전 표시",
-    "pastLoading": "불러오는 중…",
-    "pastEmpty": "사용 가능한 이전 버전이 없습니다.",
-    "pastUnavailable": "인터넷 연결을 확인하고 버전 기록을 다시 여세요.",
-    "language": "언어",
-    "auto": "자동",
-    "help": "도움말",
-    "close": "닫기",
-    "installApple": "Safari에서 공유 → 홈 화면에 추가 → 추가를 탭하세요.",
-    "installAndroid": "Chrome에서 ⋮ 메뉴를 열고 설치 또는 홈 화면에 추가를 선택한 다음 화면 안내를 따르세요.",
-    "download": "오프라인 HTML 다운로드",
-    "browserUpdates": "브라우저에서는 열 때마다 업데이트를 확인합니다.",
-    "updates": "설치된 앱은 ‘업데이트 확인 및 설치’를 누를 때만 업데이트됩니다. 다음 실행부터 적용됩니다.",
-    "downloadHelp": "현재 버전을 오프라인 HTML로 저장합니다. 설치된 앱은 업데이트되지 않습니다. 업데이트 후 다시 다운로드하세요.",
-    "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
-    "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
-    "feedback": "문제 신고 / 제안 / 새 앱 요청",
-    "moreApps": "TaiOne의 다른 앱 보기 ↗",
-    "moreAppsAria": "TaiOne의 다른 앱 보기 (새 탭에서 열림)",
-    "share": "공유",
-    "shareCopied": "링크를 복사했습니다.",
-    "shareFailed": "링크를 공유하거나 복사할 수 없습니다.",
-    "clear": "초기화",
-    "checkUpdate": "업데이트 확인 및 설치",
-    "checking": "확인 중…",
-    "latest": "최신 버전입니다.",
-    "updated": "새 버전은 다음에 열 때 적용됩니다.",
-    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
-  },
-  "es": {
-    "name": "Español",
-    "pastTitle": "Historial de versiones",
-    "pastCurrent": "Versión actual",
-    "pastHint": "Abre una versión fija en otra pestaña con ajustes independientes o descarga el archivo HTML. La versión actual no cambia.",
-    "openPast": "Abrir",
-    "savePast": "Descargar",
-    "pastAll": "Ver todas las versiones",
-    "pastLoading": "Cargando…",
-    "pastEmpty": "No hay versiones anteriores disponibles.",
-    "pastUnavailable": "Comprueba la conexión y vuelve a abrir el historial.",
-    "language": "Idioma",
-    "auto": "Automático",
-    "help": "Ayuda",
-    "close": "Cerrar",
-    "installApple": "En Safari, toca Compartir → Añadir a pantalla de inicio → Añadir.",
-    "installAndroid": "En Chrome, abre el menú ⋮, elige Instalar o Añadir a la pantalla de inicio y sigue las instrucciones.",
-    "download": "Descargar HTML sin conexión",
-    "browserUpdates": "El navegador busca actualizaciones al abrir la página.",
-    "updates": "Para actualizar la aplicación instalada, pulsa «Buscar e instalar actualizaciones». El cambio se aplicará al volver a abrirla.",
-    "downloadHelp": "Guarda la versión actual como HTML sin conexión. La descarga no actualiza la aplicación instalada. Vuelve a descargar el archivo tras actualizar.",
-    "fixedVersion": "El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva.",
-    "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
-    "feedback": "Reportar problema / sugerencia / idea",
-    "moreApps": "Más apps de TaiOne ↗",
-    "moreAppsAria": "Más apps de TaiOne (se abre en una nueva pestaña)",
-    "share": "Compartir",
-    "shareCopied": "Enlace copiado.",
-    "shareFailed": "No se pudo compartir ni copiar el enlace.",
-    "clear": "Borrar",
-    "checkUpdate": "Buscar e instalar actualizaciones",
-    "checking": "Buscando…",
-    "latest": "Ya tienes la última versión.",
-    "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
-    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
-  },
-  "pt": {
-    "name": "Português",
-    "pastTitle": "Histórico de versões",
-    "pastCurrent": "Versão atual",
-    "pastHint": "Abra uma versão fixa em outra aba com configurações separadas ou baixe o arquivo HTML. A versão atual não muda.",
-    "openPast": "Abrir",
-    "savePast": "Baixar",
-    "pastAll": "Ver todas as versões",
-    "pastLoading": "Carregando…",
-    "pastEmpty": "Não há versões anteriores disponíveis.",
-    "pastUnavailable": "Confira a conexão e abra o histórico novamente.",
-    "language": "Idioma",
-    "auto": "Automático",
-    "help": "Ajuda",
-    "close": "Fechar",
-    "installApple": "No Safari, toque em Compartilhar → Adicionar à Tela de Início → Adicionar.",
-    "installAndroid": "No Chrome, abra o menu ⋮, escolha Instalar ou Adicionar à tela inicial e siga as instruções.",
-    "download": "Baixar HTML para uso offline",
-    "browserUpdates": "O navegador procura atualizações ao abrir a página.",
-    "updates": "Para atualizar o aplicativo instalado, toque em “Verificar e instalar atualizações”. A nova versão será usada na próxima abertura.",
-    "downloadHelp": "Salva a versão atual como HTML offline. O download não atualiza o aplicativo instalado. Baixe o arquivo novamente após atualizar.",
-    "fixedVersion": "O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente.",
-    "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
-    "feedback": "Relatar problema / sugestão / ideia",
-    "moreApps": "Mais apps de TaiOne ↗",
-    "moreAppsAria": "Mais apps de TaiOne (abre em uma nova aba)",
-    "share": "Compartilhar",
-    "shareCopied": "Link copiado.",
-    "shareFailed": "Não foi possível compartilhar ou copiar o link.",
-    "clear": "Limpar",
-    "checkUpdate": "Verificar e instalar atualizações",
-    "checking": "Verificando…",
-    "latest": "Você já tem a versão mais recente.",
-    "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
-    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
-  },
-  "fr": {
-    "name": "Français",
-    "pastTitle": "Historique des versions",
-    "pastCurrent": "Version actuelle",
-    "pastHint": "Ouvrez une version fixe dans un nouvel onglet avec ses propres réglages ou téléchargez le fichier HTML. La version actuelle reste inchangée.",
-    "openPast": "Ouvrir",
-    "savePast": "Télécharger",
-    "pastAll": "Voir toutes les versions",
-    "pastLoading": "Chargement…",
-    "pastEmpty": "Aucune version antérieure disponible.",
-    "pastUnavailable": "Vérifiez votre connexion et rouvrez l’historique.",
-    "language": "Langue",
-    "auto": "Automatique",
-    "help": "Aide",
-    "close": "Fermer",
-    "installApple": "Dans Safari, touchez Partager → Sur l’écran d’accueil → Ajouter.",
-    "installAndroid": "Dans Chrome, ouvrez le menu ⋮, choisissez Installer ou Ajouter à l’écran d’accueil, puis suivez les instructions.",
-    "download": "Télécharger le fichier HTML hors ligne",
-    "browserUpdates": "Le navigateur recherche les mises à jour à chaque ouverture.",
-    "updates": "Pour mettre à jour l’application installée, choisissez « Rechercher et installer les mises à jour ». La mise à jour prendra effet à la prochaine ouverture.",
-    "downloadHelp": "Enregistre la version actuelle en HTML hors ligne sans mettre à jour l’application installée. Téléchargez à nouveau le fichier après la mise à jour.",
-    "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
-    "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
-    "feedback": "Signaler un bug / suggestion / idée",
-    "moreApps": "Plus d’apps de TaiOne ↗",
-    "moreAppsAria": "Plus d’apps de TaiOne (s’ouvre dans un nouvel onglet)",
-    "share": "Partager",
-    "shareCopied": "Lien copié.",
-    "shareFailed": "Impossible de partager ou de copier le lien.",
-    "clear": "Effacer",
-    "checkUpdate": "Rechercher et installer les mises à jour",
-    "checking": "Vérification…",
-    "latest": "La version est à jour.",
-    "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
-    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
-  },
-  "de": {
-    "name": "Deutsch",
-    "pastTitle": "Versionsverlauf",
-    "pastCurrent": "Aktuelle Version",
-    "pastHint": "Öffne eine feste Version mit eigenen Einstellungen in einem neuen Tab oder lade die HTML-Datei herunter. Die aktuelle Version bleibt unverändert.",
-    "openPast": "Öffnen",
-    "savePast": "Herunterladen",
-    "pastAll": "Alle Versionen anzeigen",
-    "pastLoading": "Wird geladen…",
-    "pastEmpty": "Keine älteren Versionen verfügbar.",
-    "pastUnavailable": "Prüfe die Internetverbindung und öffne den Versionsverlauf erneut.",
-    "language": "Sprache",
-    "auto": "Automatisch",
-    "help": "Hilfe",
-    "close": "Schließen",
-    "installApple": "In Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen tippen.",
-    "installAndroid": "Öffne in Chrome das Menü ⋮, wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“ und folge den Anweisungen.",
-    "download": "HTML für die Offline-Nutzung laden",
-    "browserUpdates": "Der Browser sucht bei jedem Öffnen nach Updates.",
-    "updates": "Zum Aktualisieren der installierten App „Updates suchen und installieren“ wählen. Die neue Version wird beim nächsten Öffnen aktiv.",
-    "downloadHelp": "Speichert die aktuelle Version als Offline-HTML. Die installierte App bleibt unverändert. Nach einem Update die Datei erneut herunterladen.",
-    "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
-    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
-    "feedback": "Problem melden / Vorschlag / Wunsch",
-    "moreApps": "Weitere Apps von TaiOne ↗",
-    "moreAppsAria": "Weitere Apps von TaiOne (öffnet in einem neuen Tab)",
-    "share": "Teilen",
-    "shareCopied": "Link kopiert.",
-    "shareFailed": "Link konnte nicht geteilt oder kopiert werden.",
-    "clear": "Löschen",
-    "checkUpdate": "Updates suchen und installieren",
-    "checking": "Suche läuft…",
-    "latest": "Die Version ist aktuell.",
-    "updated": "Das Update wird beim nächsten Öffnen wirksam.",
-    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
-  },
-  "it": {
-    "name": "Italiano",
-    "pastTitle": "Cronologia versioni",
-    "pastCurrent": "Versione attuale",
-    "pastHint": "Apri una versione fissa in una nuova scheda con impostazioni separate o scarica il file HTML. La versione attuale non cambia.",
-    "openPast": "Apri",
-    "savePast": "Scarica",
-    "pastAll": "Mostra tutte le versioni",
-    "pastLoading": "Caricamento…",
-    "pastEmpty": "Nessuna versione precedente disponibile.",
-    "pastUnavailable": "Controlla la connessione e riapri la cronologia.",
-    "language": "Lingua",
-    "auto": "Automatica",
-    "help": "Guida",
-    "close": "Chiudi",
-    "installApple": "In Safari tocca Condividi → Aggiungi alla schermata Home → Aggiungi.",
-    "installAndroid": "In Chrome, apri il menu ⋮, scegli Installa o Aggiungi a schermata Home e segui le istruzioni.",
-    "download": "Scarica HTML per l’uso offline",
-    "browserUpdates": "Il browser cerca aggiornamenti a ogni apertura.",
-    "updates": "Per aggiornare l’app installata, seleziona «Cerca e installa aggiornamenti». La nuova versione sarà attiva alla prossima apertura.",
-    "downloadHelp": "Salva la versione attuale come HTML offline senza aggiornare l’app installata. Scarica di nuovo il file dopo l’aggiornamento.",
-    "fixedVersion": "Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente.",
-    "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
-    "feedback": "Segnala problema / suggerimento / idea",
-    "moreApps": "Altre app di TaiOne ↗",
-    "moreAppsAria": "Altre app di TaiOne (si apre in una nuova scheda)",
-    "share": "Condividi",
-    "shareCopied": "Link copiato.",
-    "shareFailed": "Impossibile condividere o copiare il link.",
-    "clear": "Azzera",
-    "checkUpdate": "Cerca e installa aggiornamenti",
-    "checking": "Verifica in corso…",
-    "latest": "Hai già la versione più recente.",
-    "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
-    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
-  },
-  "ru": {
-    "name": "Русский",
-    "pastTitle": "История версий",
-    "pastCurrent": "Текущая версия",
-    "pastHint": "Откройте версию без автообновлений в новой вкладке с отдельными настройками или скачайте HTML-файл. Текущая версия не изменится.",
-    "openPast": "Открыть",
-    "savePast": "Скачать",
-    "pastAll": "Все версии",
-    "pastLoading": "Загрузка…",
-    "pastEmpty": "Нет доступных предыдущих версий.",
-    "pastUnavailable": "Проверьте подключение и снова откройте историю версий.",
-    "language": "Язык",
-    "auto": "Автоматически",
-    "help": "Справка",
-    "close": "Закрыть",
-    "installApple": "В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить».",
-    "installAndroid": "В Chrome откройте меню ⋮, выберите «Установить» или «Добавить на главный экран» и следуйте инструкциям.",
-    "download": "Скачать HTML для работы офлайн",
-    "browserUpdates": "При каждом открытии браузер проверяет обновления.",
-    "updates": "Чтобы обновить установленное приложение, нажмите «Проверить и установить обновления». Новая версия откроется при следующем запуске.",
-    "downloadHelp": "Сохраните текущую версию в автономный HTML-файл. Скачивание не обновляет установленное приложение. После обновления скачайте файл снова.",
-    "fixedVersion": "HTML-файл не обновляется автоматически даже при подключении к интернету. Чтобы получить новую версию, скачайте файл ещё раз.",
-    "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
-    "feedback": "Сообщить о проблеме / идея / пожелание",
-    "moreApps": "Другие приложения TaiOne ↗",
-    "moreAppsAria": "Другие приложения TaiOne (откроется в новой вкладке)",
-    "share": "Поделиться",
-    "shareCopied": "Ссылка скопирована.",
-    "shareFailed": "Не удалось поделиться или скопировать ссылку.",
-    "clear": "Сброс",
-    "checkUpdate": "Проверить и установить обновления",
-    "checking": "Проверка…",
-    "latest": "У вас последняя версия.",
-    "updated": "Новая версия будет доступна при следующем запуске.",
-    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку."
-  },
-  "tr": {
-    "name": "Türkçe",
-    "pastTitle": "Sürüm geçmişi",
-    "pastCurrent": "Geçerli sürüm",
-    "pastHint": "Ayarları ayrı tutulan sabit bir sürümü yeni sekmede açın veya HTML dosyasını indirin. Geçerli sürüm değişmez.",
-    "openPast": "Aç",
-    "savePast": "İndir",
-    "pastAll": "Tüm sürümleri göster",
-    "pastLoading": "Yükleniyor…",
-    "pastEmpty": "Önceki sürüm yok.",
-    "pastUnavailable": "Bağlantıyı kontrol edip sürüm geçmişini yeniden açın.",
-    "language": "Dil",
-    "auto": "Otomatik",
-    "help": "Yardım",
-    "close": "Kapat",
-    "installApple": "Safari’de Paylaş → Ana Ekrana Ekle → Ekle seçeneklerine dokunun.",
-    "installAndroid": "Chrome’da ⋮ menüsünü açın, Yükle veya Ana ekrana ekle seçeneğine dokunun ve talimatları izleyin.",
-    "download": "Çevrimdışı HTML dosyasını indir",
-    "browserUpdates": "Tarayıcı her açılışta güncellemeleri denetler.",
-    "updates": "Yüklü uygulamayı güncellemek için “Güncellemeleri denetle ve yükle” seçeneğine dokunun. Yeni sürüm bir sonraki açılışta etkinleşir.",
-    "downloadHelp": "Geçerli sürümü çevrimdışı HTML olarak kaydeder. Yüklü uygulama güncellenmez. Güncellemeden sonra dosyayı yeniden indirin.",
-    "fixedVersion": "HTML dosyası internete bağlıyken bile otomatik olarak güncellenmez. Yeni sürüm için dosyayı yeniden indirin.",
-    "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
-    "feedback": "Sorun bildir / öneri / yeni uygulama isteği",
-    "moreApps": "TaiOne’un diğer uygulamaları ↗",
-    "moreAppsAria": "TaiOne’un diğer uygulamaları (yeni sekmede açılır)",
-    "share": "Paylaş",
-    "shareCopied": "Bağlantı kopyalandı.",
-    "shareFailed": "Bağlantı paylaşılamadı veya kopyalanamadı.",
-    "clear": "Sıfırla",
-    "checkUpdate": "Güncellemeleri denetle ve yükle",
-    "checking": "Kontrol ediliyor…",
-    "latest": "Sürüm güncel.",
-    "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
-    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin."
-  },
-  "ar": {
-    "name": "العربية",
-    "pastTitle": "سجل الإصدارات",
-    "pastCurrent": "الإصدار الحالي",
-    "pastHint": "افتح إصدارًا ثابتًا بإعدادات مستقلة في علامة تبويب جديدة أو نزّل ملف HTML. لن يتغير الإصدار الحالي.",
-    "openPast": "فتح",
-    "savePast": "تنزيل",
-    "pastAll": "عرض كل الإصدارات",
-    "pastLoading": "جارٍ التحميل…",
-    "pastEmpty": "لا توجد إصدارات سابقة متاحة.",
-    "pastUnavailable": "تحقق من الاتصال بالإنترنت وافتح سجل الإصدارات مجددًا.",
-    "language": "اللغة",
-    "auto": "تلقائي",
-    "help": "المساعدة",
-    "close": "إغلاق",
-    "installApple": "في Safari اختر مشاركة ← إضافة إلى الشاشة الرئيسية ← إضافة.",
-    "installAndroid": "في Chrome، افتح قائمة ⋮ واختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية»، ثم اتبع التعليمات.",
-    "download": "تنزيل ملف HTML للعمل دون اتصال",
-    "browserUpdates": "يتحقق المتصفح من التحديثات عند كل فتح.",
-    "updates": "لتحديث التطبيق المثبّت، اختر «التحقق من التحديثات وتثبيتها». يسري التحديث عند فتح التطبيق مجددًا.",
-    "downloadHelp": "احفظ الإصدار الحالي كملف HTML للاستخدام دون اتصال. لا يؤدي التنزيل إلى تحديث التطبيق المثبّت. نزّل الملف مجددًا بعد التحديث.",
-    "fixedVersion": "لا يتحدّث ملف HTML تلقائيًا حتى عند الاتصال بالإنترنت. نزّله مرة أخرى للحصول على إصدار أحدث.",
-    "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
-    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية",
-    "moreApps": "المزيد من تطبيقات TaiOne ↗",
-    "moreAppsAria": "المزيد من تطبيقات TaiOne (يُفتح في علامة تبويب جديدة)",
-    "share": "مشاركة",
-    "shareCopied": "تم نسخ الرابط.",
-    "shareFailed": "تعذّرت مشاركة الرابط أو نسخه.",
-    "clear": "مسح",
-    "checkUpdate": "التحقق من التحديثات وتثبيتها",
-    "checking": "جارٍ التحقّق…",
-    "latest": "لديك أحدث إصدار.",
-    "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
-    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا."
-  },
-  "hi": {
-    "name": "हिन्दी",
-    "pastTitle": "संस्करण इतिहास",
-    "pastCurrent": "मौजूदा संस्करण",
-    "pastHint": "अलग सेटिंग वाला पुराना संस्करण नए टैब में खोलें या HTML फ़ाइल डाउनलोड करें। यह अपने आप अपडेट नहीं होगा और मौजूदा संस्करण नहीं बदलेगा।",
-    "openPast": "खोलें",
-    "savePast": "डाउनलोड करें",
-    "pastAll": "सभी संस्करण दिखाएँ",
-    "pastLoading": "लोड हो रहा है…",
-    "pastEmpty": "कोई पुराना संस्करण उपलब्ध नहीं है।",
-    "pastUnavailable": "इंटरनेट कनेक्शन जाँचें और इतिहास फिर से खोलें।",
-    "language": "भाषा",
-    "auto": "स्वचालित",
-    "help": "सहायता",
-    "close": "बंद करें",
-    "installApple": "Safari में शेयर करें → होम स्क्रीन पर जोड़ें → जोड़ें पर टैप करें।",
-    "installAndroid": "Chrome में ⋮ मेन्यू खोलें, इंस्टॉल करें या होम स्क्रीन पर जोड़ें चुनें और निर्देशों का पालन करें।",
-    "download": "ऑफ़लाइन इस्तेमाल के लिए HTML डाउनलोड करें",
-    "browserUpdates": "ब्राउज़र हर बार खोलने पर अपडेट जाँचता है।",
-    "updates": "इंस्टॉल किए गए ऐप को अपडेट करने के लिए “अपडेट देखें और इंस्टॉल करें” चुनें। अगली बार खोलने पर नया संस्करण चलेगा।",
-    "downloadHelp": "मौजूदा संस्करण को ऑफ़लाइन HTML फ़ाइल में सहेजें। डाउनलोड से इंस्टॉल किया गया ऐप अपडेट नहीं होगा। अपडेट के बाद फ़ाइल फिर डाउनलोड करें।",
-    "fixedVersion": "इंटरनेट से जुड़े होने पर भी HTML फ़ाइल अपने आप अपडेट नहीं होती। नए संस्करण के लिए इसे दोबारा डाउनलोड करें।",
-    "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
-    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध",
-    "moreApps": "TaiOne के अन्य ऐप ↗",
-    "moreAppsAria": "TaiOne के अन्य ऐप (नए टैब में खुलेगा)",
-    "share": "शेयर करें",
-    "shareCopied": "लिंक कॉपी किया गया।",
-    "shareFailed": "लिंक शेयर या कॉपी नहीं किया जा सका।",
-    "clear": "रीसेट",
-    "checkUpdate": "अपडेट देखें और इंस्टॉल करें",
-    "checking": "जाँच जारी है…",
-    "latest": "आपके पास नवीनतम संस्करण है।",
-    "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
-    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।"
-  },
-  "bn": {
-    "name": "বাংলা",
-    "pastTitle": "সংস্করণের ইতিহাস",
-    "pastCurrent": "বর্তমান সংস্করণ",
-    "pastHint": "আলাদা সেটিংসসহ পুরোনো সংস্করণ নতুন ট্যাবে খুলুন বা HTML ফাইল ডাউনলোড করুন। এটি নিজে থেকে আপডেট হবে না এবং বর্তমান সংস্করণ বদলাবে না।",
-    "openPast": "খুলুন",
-    "savePast": "ডাউনলোড",
-    "pastAll": "সব সংস্করণ দেখুন",
-    "pastLoading": "লোড হচ্ছে…",
-    "pastEmpty": "কোনো পুরোনো সংস্করণ নেই।",
-    "pastUnavailable": "ইন্টারনেট সংযোগ দেখে আবার ইতিহাস খুলুন।",
-    "language": "ভাষা",
-    "auto": "স্বয়ংক্রিয়",
-    "help": "সহায়তা",
-    "close": "বন্ধ করুন",
-    "installApple": "Safari-তে শেয়ার → হোম স্ক্রিনে যোগ করুন → যোগ করুন চাপুন।",
-    "installAndroid": "Chrome-এ ⋮ মেনু খুলুন, ইনস্টল করুন বা হোম স্ক্রিনে যোগ করুন বেছে নিন এবং নির্দেশনা অনুসরণ করুন।",
-    "download": "অফলাইনে ব্যবহারের জন্য HTML ডাউনলোড করুন",
-    "browserUpdates": "ব্রাউজার প্রতিবার খোলার সময় আপডেট খোঁজে।",
-    "updates": "ইনস্টল করা অ্যাপ আপডেট করতে “আপডেট খুঁজুন ও ইনস্টল করুন” বেছে নিন। পরের বার খুললে নতুন সংস্করণ চালু হবে।",
-    "downloadHelp": "বর্তমান সংস্করণ অফলাইন HTML ফাইল হিসেবে রাখুন। ডাউনলোড করলে ইনস্টল করা অ্যাপ আপডেট হয় না। আপডেটের পর আবার ডাউনলোড করুন।",
-    "fixedVersion": "ইন্টারনেট সংযোগ থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।",
-    "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
-    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ",
-    "moreApps": "TaiOne-এর অন্যান্য অ্যাপ ↗",
-    "moreAppsAria": "TaiOne-এর অন্যান্য অ্যাপ (নতুন ট্যাবে খুলবে)",
-    "share": "শেয়ার করুন",
-    "shareCopied": "লিঙ্ক কপি হয়েছে।",
-    "shareFailed": "লিঙ্ক শেয়ার বা কপি করা যায়নি।",
-    "clear": "মুছুন",
-    "checkUpdate": "আপডেট খুঁজুন ও ইনস্টল করুন",
-    "checking": "যাচাই চলছে…",
-    "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
-    "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
-    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
-  },
-  "id": {
-    "name": "Bahasa Indonesia",
-    "pastTitle": "Riwayat versi",
-    "pastCurrent": "Versi saat ini",
-    "pastHint": "Buka versi tetap di tab baru dengan pengaturan terpisah atau unduh file HTML. Versi saat ini tidak berubah.",
-    "openPast": "Buka",
-    "savePast": "Unduh",
-    "pastAll": "Tampilkan semua versi",
-    "pastLoading": "Memuat…",
-    "pastEmpty": "Belum ada versi sebelumnya.",
-    "pastUnavailable": "Periksa koneksi internet dan buka kembali riwayat versi.",
-    "language": "Bahasa",
-    "auto": "Otomatis",
-    "help": "Bantuan",
-    "close": "Tutup",
-    "installApple": "Di Safari, ketuk Bagikan → Tambah ke Layar Utama → Tambah.",
-    "installAndroid": "Di Chrome, buka menu ⋮, pilih Instal atau Tambahkan ke layar utama, lalu ikuti petunjuknya.",
-    "download": "Unduh HTML untuk penggunaan offline",
-    "browserUpdates": "Browser memeriksa pembaruan setiap kali dibuka.",
-    "updates": "Untuk memperbarui aplikasi terinstal, pilih “Periksa dan instal pembaruan”. Versi baru berlaku saat aplikasi dibuka kembali.",
-    "downloadHelp": "Simpan versi saat ini sebagai HTML luring. Unduhan tidak memperbarui aplikasi terinstal. Unduh kembali setelah memperbarui aplikasi.",
-    "fixedVersion": "File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru.",
-    "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
-    "feedback": "Laporkan masalah / saran / ide aplikasi",
-    "moreApps": "Aplikasi TaiOne lainnya ↗",
-    "moreAppsAria": "Aplikasi TaiOne lainnya (terbuka di tab baru)",
-    "share": "Bagikan",
-    "shareCopied": "Tautan disalin.",
-    "shareFailed": "Tidak dapat membagikan atau menyalin tautan.",
-    "clear": "Hapus",
-    "checkUpdate": "Periksa dan instal pembaruan",
-    "checking": "Memeriksa…",
-    "latest": "Versi sudah terbaru.",
-    "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
-    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi."
-  },
-  "vi": {
-    "name": "Tiếng Việt",
-    "pastTitle": "Lịch sử phiên bản",
-    "pastCurrent": "Phiên bản hiện tại",
-    "pastHint": "Mở phiên bản cố định trong thẻ mới với cài đặt riêng hoặc tải tệp HTML. Phiên bản hiện tại không thay đổi.",
-    "openPast": "Mở",
-    "savePast": "Tải xuống",
-    "pastAll": "Hiện tất cả phiên bản",
-    "pastLoading": "Đang tải…",
-    "pastEmpty": "Chưa có phiên bản cũ.",
-    "pastUnavailable": "Kiểm tra kết nối rồi mở lại lịch sử phiên bản.",
-    "language": "Ngôn ngữ",
-    "auto": "Tự động",
-    "help": "Hướng dẫn",
-    "close": "Đóng",
-    "installApple": "Trong Safari, chạm Chia sẻ → Thêm vào MH chính → Thêm.",
-    "installAndroid": "Trong Chrome, mở trình đơn ⋮, chọn Cài đặt hoặc Thêm vào màn hình chính rồi làm theo hướng dẫn.",
-    "download": "Tải tệp HTML dùng ngoại tuyến",
-    "browserUpdates": "Trình duyệt kiểm tra cập nhật mỗi khi mở.",
-    "updates": "Để cập nhật ứng dụng đã cài, chọn “Kiểm tra và cài đặt bản cập nhật”. Phiên bản mới có hiệu lực vào lần mở tiếp theo.",
-    "downloadHelp": "Lưu phiên bản hiện tại dưới dạng HTML ngoại tuyến. Việc tải xuống không cập nhật ứng dụng đã cài. Hãy tải lại tệp sau khi cập nhật.",
-    "fixedVersion": "Tệp HTML không tự cập nhật ngay cả khi có mạng. Hãy tải lại để dùng phiên bản mới hơn.",
-    "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
-    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng",
-    "moreApps": "Ứng dụng khác của TaiOne ↗",
-    "moreAppsAria": "Ứng dụng khác của TaiOne (mở trong thẻ mới)",
-    "share": "Chia sẻ",
-    "shareCopied": "Đã sao chép liên kết.",
-    "shareFailed": "Không thể chia sẻ hoặc sao chép liên kết.",
-    "clear": "Xóa",
-    "checkUpdate": "Kiểm tra và cài đặt bản cập nhật",
-    "checking": "Đang kiểm tra…",
-    "latest": "Bạn đang dùng phiên bản mới nhất.",
-    "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
-    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại."
-  },
-  "th": {
-    "name": "ไทย",
-    "pastTitle": "ประวัติเวอร์ชัน",
-    "pastCurrent": "เวอร์ชันปัจจุบัน",
-    "pastHint": "เปิดเวอร์ชันเก่าที่ไม่อัปเดตอัตโนมัติในแท็บใหม่โดยแยกการตั้งค่า หรือดาวน์โหลดไฟล์ HTML เวอร์ชันปัจจุบันจะไม่เปลี่ยนแปลง",
-    "openPast": "เปิด",
-    "savePast": "ดาวน์โหลด",
-    "pastAll": "แสดงทุกเวอร์ชัน",
-    "pastLoading": "กำลังโหลด…",
-    "pastEmpty": "ไม่มีเวอร์ชันเก่าให้ใช้",
-    "pastUnavailable": "ตรวจสอบการเชื่อมต่อแล้วเปิดประวัติเวอร์ชันอีกครั้ง",
-    "language": "ภาษา",
-    "auto": "อัตโนมัติ",
-    "help": "วิธีใช้",
-    "close": "ปิด",
-    "installApple": "ใน Safari แตะแชร์ → เพิ่มไปยังหน้าจอโฮม → เพิ่ม",
-    "installAndroid": "ใน Chrome ให้เปิดเมนู ⋮ เลือกติดตั้งหรือเพิ่มลงในหน้าจอหลัก แล้วทำตามคำแนะนำ",
-    "download": "ดาวน์โหลด HTML สำหรับใช้ออฟไลน์",
-    "browserUpdates": "เบราว์เซอร์จะตรวจสอบการอัปเดตทุกครั้งที่เปิด",
-    "updates": "หากต้องการอัปเดตแอปที่ติดตั้ง ให้เลือก “ตรวจสอบและติดตั้งการอัปเดต” เวอร์ชันใหม่จะมีผลเมื่อเปิดครั้งถัดไป",
-    "downloadHelp": "บันทึกเวอร์ชันปัจจุบันเป็นไฟล์ HTML ออฟไลน์ การดาวน์โหลดจะไม่อัปเดตแอปที่ติดตั้ง โปรดดาวน์โหลดไฟล์อีกครั้งหลังอัปเดต",
-    "fixedVersion": "ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง",
-    "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
-    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่",
-    "moreApps": "แอปอื่น ๆ ของ TaiOne ↗",
-    "moreAppsAria": "แอปอื่น ๆ ของ TaiOne (เปิดในแท็บใหม่)",
-    "share": "แชร์",
-    "shareCopied": "คัดลอกลิงก์แล้ว",
-    "shareFailed": "ไม่สามารถแชร์หรือคัดลอกลิงก์ได้",
-    "clear": "ล้าง",
-    "checkUpdate": "ตรวจสอบและติดตั้งการอัปเดต",
-    "checking": "กำลังตรวจสอบ…",
-    "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
-    "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
-    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+  "pl": {
+    "name": "Polski",
+    "appTitle": "Drabinka ulg ZUS (JDG)",
+    "regionTag": "Polska JDG (2025–2026)",
+    "tabForecast": "Prognoza",
+    "tabInputs": "Parametry",
+    "tabSchedule": "Harmonogram",
+    "lawReviewBanner": "Stawki ZUS obowiązują na lata 2025–2026. Sprawdź aktualny komunikat ZUS pod kątem nowszych stawek; kalkulator pozostaje otwarty.",
+    "startDateLabel": "Data rozpoczęcia JDG",
+    "presetFirstDay": "1. dzień m-ca",
+    "presetSecondDay": "2. dzień (+1 m-c)",
+    "presetToday": "Dziś",
+    "bonusHintYes": "Start po 1. dniu miesiąca daje +1 dodatkowy niepełny miesiąc przed startem 6 pełnych miesięcy Ulgi na start.",
+    "bonusHintNo": "Start 1. dnia miesiąca zalicza ten miesiąc jako 1. pełny miesiąc pierwszej ulgi ZUS.",
+    "taxFormLabel": "Forma opodatkowania (do składki zdrowotnej)",
+    "taxRyczalt": "Ryczałt",
+    "taxSkala": "Skala 12/32%",
+    "taxLiniowy": "Liniowy 19%",
+    "monthlyRevenueLabel": "Przychód miesięczny (netto, PLN)",
+    "monthlyCostsLabel": "Koszty miesięczne firmy (PLN)",
+    "presetsLabel": "Szybkie scenariusze B2B",
+    "presetStarter": "9 500 zł · 4 etapy",
+    "presetIt": "15 000 zł · IT B2B",
+    "presetHigh": "26 000 zł · Wysoki",
+    "chorobowaLabel": "Dobrowolna składka chorobowa (2,45%)",
+    "exceptionsSummary": "Wyjątki i Mały ZUS Plus",
+    "skipUlgaLabel": "Pomiń Ulgę na start (zacznij od Preferencyjnego)",
+    "priorJdgLabel": "Prowadzenie JDG w ciągu ostatnich 60 mies.",
+    "formerEmployerLabel": "Praca dla byłego pracodawcy (ten sam zakres)",
+    "mzpEnabledLabel": "Uwzględnij Mały ZUS Plus (do 36 mies. przy ≤ 120 tys. zł)",
+    "mzpPrevRevLabel": "Przychód z poprz. roku (PLN)",
+    "mzpPrevIncLabel": "Dochód z poprz. roku (PLN)",
+    "mzpPrevDaysLabel": "Dni prowadzenia firmy w poprz. roku",
+    "loadSample": "Wczytaj przykład",
+    "resetBtn": "Resetuj",
+    "undoBtn": "Cofnij",
+    "sampleLoaded": "Wczytano przykładowy scenariusz.",
+    "resetDone": "Przywrócono ustawienia domyślne.",
+    "undone": "Przywrócono poprzednie dane.",
+    "monthPrev": "Poprzedni miesiąc",
+    "monthNext": "Następny miesiąc",
+    "monthTodayBtn": "Bieżący",
+    "monthPrefix": "Miesiąc",
+    "projectedNote": "prognoza na bazie stawek 2026",
+    "bdSocial": "Składki społeczne",
+    "bdHealth": "Składka zdrowotna",
+    "bdSavings": "Oszczędność 72m vs Duży ZUS",
+    "socialBreakPrefix": "Składowe społeczne",
+    "nextJumpText": "Kolejny skok za {m} mies. ({ym}): {stage} (+{delta}/m-c)",
+    "nextJumpDropText": "Zmiana etapu za {m} mies. ({ym}): {stage} ({delta}/m-c)",
+    "nextJumpNone": "Osiągnięto docelowy etap standardowy (Duży ZUS).",
+    "ladderTitle": "6-letnia drabinka ulg (72 miesiące)",
+    "ladderTotalLabel": "Suma 72 mies.",
+    "stage_ulga": "Ulga na start",
+    "stage_preferencyjny": "Preferencyjny ZUS",
+    "stage_maly_zus_plus": "Mały ZUS Plus",
+    "stage_duzy_zus": "Duży ZUS",
+    "stageDesc_ulga": "Tylko składka zdrowotna · 6 pełnych mies.",
+    "stageDesc_preferencyjny": "30% płacy minimalnej · 24 pełne mies.",
+    "stageDesc_maly_zus_plus": "Podstawa od dochodu · do 36 mies.",
+    "stageDesc_duzy_zus": "60% prognozowanego wynagr. + Fundusz Pracy",
+    "statusActive": "Aktywny",
+    "statusCompleted": "Zakończony",
+    "statusUpcoming": "Planowany",
+    "statusSkipped": "Pominięty",
+    "skip_prior_jdg_60m": "JDG w ciągu 60 mies.",
+    "skip_former_employer": "Praca dla b. pracodawcy",
+    "skip_skipped_by_user": "Pominięto w opcjach",
+    "skip_disabled": "Wyłączono w opcjach",
+    "skip_days_under_60": "Poniżej 60 dni w poprz. roku",
+    "skip_revenue_over_120k": "Przychód > 120 000 zł",
+    "skip_out_of_horizon": "Poza horyzontem 72 mies.",
+    "scheduleTitle": "Harmonogram składek i eksport (CSV / A4)",
+    "viewAnnual": "Rocznie",
+    "viewMonthly": "72 miesiące",
+    "exportCsv": "Eksport CSV",
+    "printA4": "Drukuj A4",
+    "csvExported": "Wyeksportowano harmonogram CSV.",
+    "printToast": "Otwieranie widoku wydruku A4…",
+    "colYear": "Rok",
+    "colMonth": "Miesiąc",
+    "colStage": "Etap",
+    "colMonths": "Mies.",
+    "colSocial": "Społeczne",
+    "colHealth": "Zdrowotna",
+    "colTotal": "Razem ZUS",
+    "disclaimer": "Wyłącznie szacunek informacyjny. Nie stanowi porady prawnej, podatkowej ani decyzji ZUS. Stawki ZUS Polska 2025–2026 (ZUS / biznes.gov.pl); przed zgłoszeniem skonsultuj się z księgowym lub PUE ZUS.",
+    "helpIntro": "Zaplanuj miesięczne koszty składek ZUS dla polskiej JDG przez wszystkie cztery etapy ustawowe: Ulga na start (6 pełnych miesięcy, tylko zdrowotna), Preferencyjny ZUS (24 pełne miesiące od 30% płacy minimalnej), Mały ZUS Plus (do 36 miesięcy przy przychodzie ≤ 120 000 zł) oraz Duży ZUS. Wszystkie wyliczenia działają w 100% lokalnie w groszach.",
+    "helpDisclaimer": "Zastrzeżenie: Wyłącznie szacunek informacyjny — nie stanowi porady prawnej, podatkowej ani decyzji ZUS. Parametry odpowiadają stawkom Polska ZUS 2025–2026 (Zakład Ubezpieczeń Społecznych / biznes.gov.pl). Sprawdź terminy zgłoszeń ZUS ZZA / ZUA (7 dni) na PUE ZUS.",
+    "shareSummary": "Drabinka ZUS (PL): {stage} · {total}/m-c · oszczędność 72m {savings}",
+    "pastTitle": "Historia wersji",
+    "pastCurrent": "Bieżąca wersja",
+    "pastHint": "Otwórz wybraną wersję w nowej karcie z osobnymi ustawieniami lub pobierz jej plik HTML. Obecna aplikacja pozostaje bez zmian.",
+    "openPast": "Otwórz",
+    "savePast": "Pobierz",
+    "pastAll": "Pokaż wszystkie wersje",
+    "pastLoading": "Ładowanie…",
+    "pastEmpty": "Brak wcześniejszych wersji.",
+    "pastUnavailable": "Połącz się z internetem i otwórz ponownie historię wersji.",
+    "language": "Język",
+    "auto": "Automatyczny",
+    "help": "Pomoc",
+    "close": "Zamknij",
+    "installApple": "W Safari dotknij Udostępnij → Do ekranu początkowego → Dodaj.",
+    "installAndroid": "W Chrome otwórz menu ⋮ i wybierz Zainstaluj lub Dodaj do ekranu głównego.",
+    "download": "Pobierz wersję offline HTML",
+    "browserUpdates": "Przeglądarka sprawdza aktualizacje przy każdym otwarciu strony.",
+    "updates": "Aby zaktualizować zainstalowaną aplikację, wybierz „Sprawdź i zainstaluj aktualizację”. Nowa wersja zadziała przy kolejnym otwarciu.",
+    "downloadHelp": "Zapisz bieżącą wersję jako plik HTML offline. Pobieranie nie aktualizuje zainstalowanej aplikacji.",
+    "fixedVersion": "Plik HTML nigdy nie aktualizuje się sam, nawet online. Pobierz ponownie, aby uzyskać nowszą wersję.",
+    "author": "TaiOne brzmi jak Tajwan. Jeśli te małe narzędzia ułatwią Ci dzień, mam nadzieję, że przybliżą Ci też Tajwan.",
+    "feedback": "Zgłoś problem / sugestię / pomysł",
+    "moreApps": "Więcej aplikacji TaiOne ↗",
+    "moreAppsAria": "Więcej aplikacji TaiOne (otwiera w nowej karcie)",
+    "share": "Udostępnij",
+    "shareCopied": "Skopiowano podsumowanie prognozy.",
+    "shareFailed": "Nie udało się udostępnić ani skopiować podsumowania.",
+    "clear": "Wyczyść",
+    "checkUpdate": "Sprawdź i zainstaluj aktualizację",
+    "checking": "Sprawdzanie…",
+    "latest": "Masz już najnowszą wersję.",
+    "updated": "Aktualizacja zapisana. Zastosuje się przy następnym otwarciu.",
+    "updateFailed": "Aktualizacja nie powiodła się. Spróbuj ponownie online."
   }
 };
 
 function matchLanguage(tag) {
   if (!tag) return;
-  const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
-  if (base === 'zh') {
-    if (parts.includes('hant')) return 'zh-TW';
-    if (parts.includes('hans')) return 'zh-CN';
-    return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : 'zh-CN';
-  }
+  const [base] = tag.toLowerCase().replaceAll('_', '-').split('-');
   if (Object.hasOwn(messages, base)) return base;
 }
 
@@ -818,115 +1394,1226 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 <script>
 'use strict';
 
+// Poland JDG B2B ZUS Relief Ladder calculation engine (2025–2026 statutory figures).
+// All currency values use integer grosze (1 PLN = 100 groszy) to avoid floating-point drift.
+// All calendar month arithmetic uses Date.UTC() to stay immune to DST transitions.
+
+const LAW_META = Object.freeze({
+  region: 'PL',
+  taxYear: '2025-2026',
+  effectiveFrom: '2025-01-01',
+  reviewDue: '2027-01-01',
+  authority: 'Zakład Ubezpieczeń Społecznych (ZUS) / biznes.gov.pl',
+  officialUrl: 'https://www.zus.pl/firmy/przedsiebiorcy/ulgi'
+});
+
+const ZUS_RATES = Object.freeze({
+  2025: Object.freeze({
+    year: 2025,
+    minWageGrosze: 466_600,       // 4 666,00 zł
+    avgWageGrosze: 867_300,       // 8 673,00 zł
+    minHealthGrosze: 31_496,      // 9% * 75% * 4 666 zł
+    ryczaltHealth: Object.freeze([46_166, 76_943, 138_497]) // <=60k, 60k-300k, >300k
+  }),
+  2026: Object.freeze({
+    year: 2026,
+    minWageGrosze: 480_600,       // 4 806,00 zł
+    avgWageGrosze: 942_000,       // 9 420,00 zł
+    minHealthGrosze: 43_254,      // 9% * 100% * 4 806 zł
+    ryczaltHealth: Object.freeze([49_835, 83_058, 149_504]) // <=60k, 60k-300k, >300k
+  })
+});
+
+// Contribution rates in basis points (10000 = 100.00%).
+const CONTRIB_BPS = Object.freeze({
+  emerytalna: 1952,     // 19.52%
+  rentowa: 800,         //  8.00%
+  wypadkowa: 167,       //  1.67% (standard for <= 9 insured)
+  chorobowa: 245,       //  2.45% (voluntary)
+  funduszPracy: 245     //  2.45% (when base >= minimalne wynagrodzenie)
+});
+
+const MZP_REVENUE_LIMIT_GROSZE = 12_000_000; // 120 000,00 zł/yr
+const RYC_LOW_LIMIT_GROSZE = 6_000_000;      //  60 000,00 zł/yr
+const RYC_MID_LIMIT_GROSZE = 30_000_000;     // 300 000,00 zł/yr
+const MAX_PLN_GROSZE = 100_000_000_00;       // 100M zł guard
+
+const STAGE_IDS = Object.freeze(['ulga', 'preferencyjny', 'maly_zus_plus', 'duzy_zus']);
+
+function parseIsoDateUtc(str) {
+  if (typeof str !== 'string') return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str.trim());
+  if (!m) return null;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  if (year < 2018 || year > 2099 || month < 1 || month > 12 || day < 1 || day > 31) return null;
+  const ms = Date.UTC(year, month - 1, day);
+  const dt = new Date(ms);
+  if (dt.getUTCFullYear() !== year || dt.getUTCMonth() !== month - 1 || dt.getUTCDate() !== day) return null;
+  return { year, month, day, ms };
+}
+
+function formatIsoDateUtc(year, month, day = 1) {
+  const dt = new Date(Date.UTC(year, month - 1, day));
+  const y = String(dt.getUTCFullYear()).padStart(4, '0');
+  const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(dt.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function formatYearMonth(year, month) {
+  return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}`;
+}
+
+function addMonthsUtc(year, month, delta) {
+  const dt = new Date(Date.UTC(year, month - 1 + delta, 1));
+  return { year: dt.getUTCFullYear(), month: dt.getUTCMonth() + 1 };
+}
+
+function monthsBetweenUtc(startYear, startMonth, targetYear, targetMonth) {
+  return (targetYear - startYear) * 12 + (targetMonth - startMonth);
+}
+
+function isLawReviewDue(now = new Date()) {
+  const due = parseIsoDateUtc(LAW_META.reviewDue);
+  if (!due) return false;
+  const todayMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  return todayMs >= due.ms;
+}
+
+function getYearRates(year) {
+  if (year <= 2025) return { ...ZUS_RATES[2025], projected: false };
+  return { ...ZUS_RATES[2026], projected: year > 2026 };
+}
+
+function clampGrosze(val, fallback = 0) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(MAX_PLN_GROSZE, Math.max(0, Math.round(n)));
+}
+
+function parsePlnToGrosze(raw, fallbackGrosze = 0) {
+  if (typeof raw === 'number') return clampGrosze(Math.round(raw * 100), fallbackGrosze);
+  if (typeof raw !== 'string') return fallbackGrosze;
+  const cleaned = raw.replace(/\s+/g, '').replace(',', '.').replace(/[^0-9.-]/g, '');
+  if (!cleaned || cleaned === '.' || cleaned === '-') return fallbackGrosze;
+  const n = Number(cleaned);
+  if (!Number.isFinite(n)) return fallbackGrosze;
+  return clampGrosze(Math.round(n * 100), fallbackGrosze);
+}
+
+function formatPln(grosze, lang = 'pl') {
+  const val = Math.round(Number(grosze) || 0);
+  const abs = Math.abs(val);
+  const zl = Math.floor(abs / 100);
+  const gr = String(abs % 100).padStart(2, '0');
+  const intStr = String(zl).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const sep = lang === 'en' ? '.' : ',';
+  const sign = val < 0 ? '−' : '';
+  return `${sign}${intStr}${sep}${gr} zł`;
+}
+
+function pctOf(grosze, bps) {
+  return Math.round((grosze * bps) / 10000);
+}
+
+function calcSocialFromBase(baseGrosze, yearRates, includeChorobowa = true) {
+  if (baseGrosze <= 0) {
+    return {
+      baseGrosze: 0,
+      emerytalna: 0,
+      rentowa: 0,
+      wypadkowa: 0,
+      chorobowa: 0,
+      funduszPracy: 0,
+      deductibleSocial: 0,
+      total: 0
+    };
+  }
+  const emerytalna = pctOf(baseGrosze, CONTRIB_BPS.emerytalna);
+  const rentowa = pctOf(baseGrosze, CONTRIB_BPS.rentowa);
+  const wypadkowa = pctOf(baseGrosze, CONTRIB_BPS.wypadkowa);
+  const chorobowa = includeChorobowa ? pctOf(baseGrosze, CONTRIB_BPS.chorobowa) : 0;
+  const funduszPracy = baseGrosze >= yearRates.minWageGrosze
+    ? pctOf(baseGrosze, CONTRIB_BPS.funduszPracy)
+    : 0;
+  const deductibleSocial = emerytalna + rentowa + wypadkowa + chorobowa;
+  const total = deductibleSocial + funduszPracy;
+  return {
+    baseGrosze,
+    emerytalna,
+    rentowa,
+    wypadkowa,
+    chorobowa,
+    funduszPracy,
+    deductibleSocial,
+    total
+  };
+}
+
+function calcMalyZusPlusBase(annualIncomeGrosze, activeDays, yearRates) {
+  const prefBase = Math.round(yearRates.minWageGrosze * 0.30);
+  const duzyBase = Math.round(yearRates.avgWageGrosze * 0.60);
+  const days = Math.max(1, Math.min(366, Math.round(Number(activeDays) || 365)));
+  const income = Math.max(0, Math.round(Number(annualIncomeGrosze) || 0));
+  if (income <= 0) return prefBase;
+  const avgMonthly = Math.round((income / days) * 30);
+  const rawBase = Math.round(avgMonthly * 0.50);
+  return Math.min(duzyBase, Math.max(prefBase, rawBase));
+}
+
+function calcHealth(taxForm, monthlyRevenueGrosze, monthlyCostGrosze, deductibleSocialGrosze, yearRates) {
+  const rev = Math.max(0, monthlyRevenueGrosze);
+  const cost = Math.max(0, monthlyCostGrosze);
+  if (taxForm === 'ryczalt') {
+    const annualRev = rev * 12;
+    let tier = 0;
+    if (annualRev > RYC_MID_LIMIT_GROSZE) tier = 2;
+    else if (annualRev > RYC_LOW_LIMIT_GROSZE) tier = 1;
+    return {
+      healthGrosze: yearRates.ryczaltHealth[tier],
+      tier,
+      healthBaseGrosze: annualRev
+    };
+  }
+  const incomeBase = Math.max(0, rev - cost - deductibleSocialGrosze);
+  const bps = taxForm === 'liniowy' ? 490 : 900;
+  const computed = pctOf(incomeBase, bps);
+  return {
+    healthGrosze: Math.max(yearRates.minHealthGrosze, computed),
+    tier: -1,
+    healthBaseGrosze: incomeBase
+  };
+}
+
+function normalizeConfig(input = {}) {
+  const parsedStart = parseIsoDateUtc(input.startDate) || { year: 2026, month: 1, day: 2 };
+  const startDate = formatIsoDateUtc(parsedStart.year, parsedStart.month, parsedStart.day);
+  const taxForm = ['ryczalt', 'skala', 'liniowy'].includes(input.taxForm) ? input.taxForm : 'ryczalt';
+  const monthlyRevenueGrosze = clampGrosze(input.monthlyRevenueGrosze ?? 950_000, 950_000);
+  const monthlyCostGrosze = clampGrosze(input.monthlyCostGrosze ?? 120_000, 120_000);
+  const includeChorobowa = input.includeChorobowa !== undefined ? Boolean(input.includeChorobowa) : true;
+  const skipUlga = Boolean(input.skipUlga);
+  const priorJdg60m = Boolean(input.priorJdg60m);
+  const formerEmployer = Boolean(input.formerEmployer);
+  const mzpEnabled = input.mzpEnabled !== undefined ? Boolean(input.mzpEnabled) : true;
+  const mzpPrevRevenueGrosze = clampGrosze(input.mzpPrevRevenueGrosze ?? 11_400_000, 11_400_000);
+  const mzpPrevIncomeGrosze = clampGrosze(input.mzpPrevIncomeGrosze ?? 8_400_000, 8_400_000);
+  const mzpPrevDays = Math.min(366, Math.max(1, Math.round(Number(input.mzpPrevDays ?? 365) || 365)));
+  const horizonMonths = Math.min(120, Math.max(12, Math.round(Number(input.horizonMonths ?? 72) || 72)));
+  return {
+    startDate,
+    startParsed: parsedStart,
+    taxForm,
+    monthlyRevenueGrosze,
+    monthlyCostGrosze,
+    includeChorobowa,
+    skipUlga,
+    priorJdg60m,
+    formerEmployer,
+    mzpEnabled,
+    mzpPrevRevenueGrosze,
+    mzpPrevIncomeGrosze,
+    mzpPrevDays,
+    horizonMonths
+  };
+}
+
+function buildLadderForecast(rawInput = {}, options = {}) {
+  const cfg = normalizeConfig(rawInput);
+  const { year: startYear, month: startMonth, day: startDay } = cfg.startParsed;
+
+  const bonusMonth = startDay > 1 ? 1 : 0;
+  const canStarterRelief = !cfg.priorJdg60m && !cfg.formerEmployer;
+
+  const ulgaMonths = (canStarterRelief && !cfg.skipUlga) ? (6 + bonusMonth) : 0;
+  const prefMonths = canStarterRelief ? (24 + (ulgaMonths === 0 ? bonusMonth : 0)) : 0;
+
+  const mzpRevCapGrosze = Math.round((MZP_REVENUE_LIMIT_GROSZE * Math.min(365, cfg.mzpPrevDays)) / 365);
+  const mzpEligibleDays = cfg.mzpPrevDays >= 60;
+  const mzpEligibleRevenue = cfg.mzpPrevRevenueGrosze <= mzpRevCapGrosze;
+  const canMzp = cfg.mzpEnabled && !cfg.formerEmployer && mzpEligibleDays && mzpEligibleRevenue;
+  const mzpMonths = canMzp ? 36 : 0;
+
+  let mzpSkipReason = null;
+  if (!cfg.mzpEnabled) mzpSkipReason = 'disabled';
+  else if (cfg.formerEmployer) mzpSkipReason = 'former_employer';
+  else if (!mzpEligibleDays) mzpSkipReason = 'days_under_60';
+  else if (!mzpEligibleRevenue) mzpSkipReason = 'revenue_over_120k';
+
+  const ulgaEndIdx = ulgaMonths;
+  const prefEndIdx = ulgaEndIdx + prefMonths;
+  const mzpEndIdx = prefEndIdx + mzpMonths;
+
+  const months = [];
+  const yearMap = new Map();
+  let totalForecastGrosze = 0;
+  let duzyBaselineTotalGrosze = 0;
+
+  for (let i = 0; i < cfg.horizonMonths; i++) {
+    const { year, month } = addMonthsUtc(startYear, startMonth, i);
+    const ym = formatYearMonth(year, month);
+    const yearRates = getYearRates(year);
+
+    let stage = 'duzy_zus';
+    if (i < ulgaEndIdx) stage = 'ulga';
+    else if (i < prefEndIdx) stage = 'preferencyjny';
+    else if (i < mzpEndIdx) stage = 'maly_zus_plus';
+
+    const prefBase = Math.round(yearRates.minWageGrosze * 0.30);
+    const duzyBase = Math.round(yearRates.avgWageGrosze * 0.60);
+
+    let socialBase = duzyBase;
+    if (stage === 'ulga') socialBase = 0;
+    else if (stage === 'preferencyjny') socialBase = prefBase;
+    else if (stage === 'maly_zus_plus') {
+      socialBase = calcMalyZusPlusBase(cfg.mzpPrevIncomeGrosze, cfg.mzpPrevDays, yearRates);
+    }
+
+    const social = calcSocialFromBase(socialBase, yearRates, cfg.includeChorobowa);
+    const health = calcHealth(
+      cfg.taxForm,
+      cfg.monthlyRevenueGrosze,
+      cfg.monthlyCostGrosze,
+      social.deductibleSocial,
+      yearRates
+    );
+    const totalGrosze = social.total + health.healthGrosze;
+
+    // Baseline comparison: what if Duzy ZUS applied from day 1
+    const baselineSocial = calcSocialFromBase(duzyBase, yearRates, cfg.includeChorobowa);
+    const baselineHealth = calcHealth(
+      cfg.taxForm,
+      cfg.monthlyRevenueGrosze,
+      cfg.monthlyCostGrosze,
+      baselineSocial.deductibleSocial,
+      yearRates
+    );
+    const baselineTotal = baselineSocial.total + baselineHealth.healthGrosze;
+
+    totalForecastGrosze += totalGrosze;
+    duzyBaselineTotalGrosze += baselineTotal;
+
+    const row = {
+      index: i,
+      monthNumber: i + 1,
+      year,
+      month,
+      ym,
+      isBonusPartial: i === 0 && bonusMonth === 1 && (ulgaMonths > 0 || prefMonths > 0),
+      projectedRates: yearRates.projected,
+      stage,
+      socialBaseGrosze: social.baseGrosze,
+      social,
+      healthGrosze: health.healthGrosze,
+      totalGrosze,
+      baselineTotalGrosze: baselineTotal,
+      savingGrosze: Math.max(0, baselineTotal - totalGrosze)
+    };
+    months.push(row);
+
+    if (!yearMap.has(year)) {
+      yearMap.set(year, {
+        year,
+        months: 0,
+        socialTotalGrosze: 0,
+        healthTotalGrosze: 0,
+        totalGrosze: 0,
+        stages: new Set()
+      });
+    }
+    const yr = yearMap.get(year);
+    yr.months += 1;
+    yr.socialTotalGrosze += social.total;
+    yr.healthTotalGrosze += health.healthGrosze;
+    yr.totalGrosze += totalGrosze;
+    yr.stages.add(stage);
+  }
+
+  // Stage summaries in progression order
+  const stages = STAGE_IDS.map(id => {
+    const rows = months.filter(m => m.stage === id);
+    if (!rows.length) {
+      let skipReason = null;
+      if (id === 'ulga') {
+        if (cfg.priorJdg60m) skipReason = 'prior_jdg_60m';
+        else if (cfg.formerEmployer) skipReason = 'former_employer';
+        else if (cfg.skipUlga) skipReason = 'skipped_by_user';
+      } else if (id === 'preferencyjny') {
+        if (cfg.priorJdg60m) skipReason = 'prior_jdg_60m';
+        else if (cfg.formerEmployer) skipReason = 'former_employer';
+      } else if (id === 'maly_zus_plus') {
+        skipReason = mzpSkipReason || 'out_of_horizon';
+      }
+      return {
+        id,
+        active: false,
+        months: 0,
+        startIndex: -1,
+        endIndex: -1,
+        startYm: null,
+        endYm: null,
+        firstMonthTotalGrosze: 0,
+        firstMonthSocialGrosze: 0,
+        firstMonthHealthGrosze: 0,
+        stageTotalGrosze: 0,
+        skipReason
+      };
+    }
+    const first = rows[0];
+    const last = rows[rows.length - 1];
+    return {
+      id,
+      active: true,
+      months: rows.length,
+      startIndex: first.index,
+      endIndex: last.index,
+      startYm: first.ym,
+      endYm: last.ym,
+      firstMonthTotalGrosze: first.totalGrosze,
+      firstMonthSocialGrosze: first.social.total,
+      firstMonthHealthGrosze: first.healthGrosze,
+      stageTotalGrosze: rows.reduce((s, r) => s + r.totalGrosze, 0),
+      skipReason: null
+    };
+  });
+
+  // Determine default inspected month index (today if within horizon, otherwise 0)
+  const now = options.now instanceof Date ? options.now : new Date();
+  const todayYear = now.getUTCFullYear();
+  const todayMonth = now.getUTCMonth() + 1;
+  const relMonth = monthsBetweenUtc(startYear, startMonth, todayYear, todayMonth);
+  const todayIndex = relMonth >= 0 && relMonth < months.length ? relMonth : 0;
+
+  const inspectIndex = Number.isInteger(options.inspectIndex)
+    ? Math.min(months.length - 1, Math.max(0, options.inspectIndex))
+    : todayIndex;
+  const current = months[inspectIndex];
+
+  let nextJump = null;
+  for (let j = inspectIndex + 1; j < months.length; j++) {
+    if (months[j].stage !== current.stage) {
+      nextJump = {
+        index: j,
+        ym: months[j].ym,
+        fromStage: current.stage,
+        toStage: months[j].stage,
+        monthsUntil: j - inspectIndex,
+        newTotalGrosze: months[j].totalGrosze,
+        deltaGrosze: months[j].totalGrosze - current.totalGrosze
+      };
+      break;
+    }
+  }
+
+  const years = [...yearMap.values()].map(y => ({
+    ...y,
+    stages: [...y.stages]
+  }));
+
+  return {
+    config: cfg,
+    bonusMonth,
+    canStarterRelief,
+    canMzp,
+    mzpRevCapGrosze,
+    todayIndex,
+    inspectIndex,
+    current,
+    nextJump,
+    stages,
+    years,
+    months,
+    totalForecastGrosze,
+    duzyBaselineTotalGrosze,
+    savingsVsDuzyGrosze: Math.max(0, duzyBaselineTotalGrosze - totalForecastGrosze),
+    reviewDue: isLawReviewDue(now)
+  };
+}
+
+// R190: Neutralize spreadsheet formula injection (=, +, -, @, tab, CR) in exported CSV cells.
+function escapeCsvCell(value) {
+  let s = String(value ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  if (/[",\r\n]/.test(s)) return '"' + s.replaceAll('"', '""') + '"';
+  return s;
+}
+
+function buildForecastCsv(forecast, headers) {
+  const cols = headers || [
+    'Month #', 'Year-Month', 'Stage', 'Social Base (PLN)',
+    'Emerytalna (PLN)', 'Rentowa (PLN)', 'Wypadkowa (PLN)',
+    'Chorobowa (PLN)', 'Fundusz Pracy (PLN)', 'Social Total (PLN)',
+    'Zdrowotna (PLN)', 'Total ZUS (PLN)'
+  ];
+  const plnPlain = g => (g / 100).toFixed(2);
+  const lines = [cols.map(escapeCsvCell).join(',')];
+  for (const m of forecast.months) {
+    const row = [
+      m.monthNumber,
+      m.ym,
+      m.stage,
+      plnPlain(m.socialBaseGrosze),
+      plnPlain(m.social.emerytalna),
+      plnPlain(m.social.rentowa),
+      plnPlain(m.social.wypadkowa),
+      plnPlain(m.social.chorobowa),
+      plnPlain(m.social.funduszPracy),
+      plnPlain(m.social.total),
+      plnPlain(m.healthGrosze),
+      plnPlain(m.totalGrosze)
+    ];
+    lines.push(row.map(escapeCsvCell).join(','));
+  }
+  return '\uFEFF' + lines.join('\r\n') + '\r\n';
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    LAW_META,
+    ZUS_RATES,
+    CONTRIB_BPS,
+    STAGE_IDS,
+    MZP_REVENUE_LIMIT_GROSZE,
+    parseIsoDateUtc,
+    formatIsoDateUtc,
+    formatYearMonth,
+    addMonthsUtc,
+    isLawReviewDue,
+    getYearRates,
+    clampGrosze,
+    parsePlnToGrosze,
+    formatPln,
+    calcSocialFromBase,
+    calcMalyZusPlusBase,
+    calcHealth,
+    normalizeConfig,
+    buildLadderForecast,
+    escapeCsvCell,
+    buildForecastCsv
+  };
+}
+</script>
+<script>
+'use strict';
+
 const el = id => document.getElementById(id);
-const storageKey = 'pl-zus-ulga.language';
+const langStorageKey = 'pl-zus-ulga.language';
+const stateStorageKey = 'pl-zus-ulga.state.v1';
+
 const language = el('language');
 const dialog = document.querySelector('dialog');
 const toast = el('toast');
 let toastTimer = 0;
-function showToast(message, durationMs = 1800) {
+
+const DEFAULT_STATE = Object.freeze({
+  startDate: '2026-01-02',
+  taxForm: 'ryczalt',
+  monthlyRevenueGrosze: 950_000,
+  monthlyCostGrosze: 120_000,
+  includeChorobowa: true,
+  skipUlga: false,
+  priorJdg60m: false,
+  formerEmployer: false,
+  mzpEnabled: true,
+  mzpPrevRevenueGrosze: 11_400_000,
+  mzpPrevIncomeGrosze: 8_400_000,
+  mzpPrevDays: 365,
+  viewMode: 'annual',
+  activeTab: 'forecast',
+  inspectIndex: null
+});
+
+let state = { ...DEFAULT_STATE };
+let previousSnapshot = null;
+let currentForecast = null;
+let lastCode = 'en';
+
+function t() {
+  return messages[lastCode] || messages.en;
+}
+
+function getLangCode() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem(langStorageKey)); } catch {}
+
+if (el('version') && typeof RELEASE === 'string') {
+  el('version').textContent = RELEASE;
+}
+
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) {
+  language.add(new Option(text.name, code));
+}
+
+function showToast(message, options = {}) {
   if (!toast) return;
   clearTimeout(toastTimer);
-  toast.textContent = String(message ?? '');
+  toast.textContent = '';
+  const span = document.createElement('span');
+  span.textContent = String(message ?? '');
+  toast.append(span);
+
+  if (typeof options.onUndo === 'function') {
+    const undoBtn = document.createElement('button');
+    undoBtn.type = 'button';
+    undoBtn.className = 'toast-undo';
+    undoBtn.textContent = t().undoBtn;
+    undoBtn.addEventListener('click', () => {
+      hideToast();
+      options.onUndo();
+    });
+    toast.append(undoBtn);
+  }
+
   if (typeof toast.showPopover === 'function') {
     try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
     try { toast.showPopover(); } catch {}
   }
   toast.classList.add('show');
-  toastTimer = setTimeout(() => {
-    toast.classList.remove('show');
-    if (typeof toast.hidePopover === 'function') {
-      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    }
-  }, durationMs);
+  toastTimer = setTimeout(hideToast, options.durationMs || (options.onUndo ? 4200 : 2000));
 }
-let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
-el('version').textContent = RELEASE;
-language.add(new Option('', 'auto'));
-for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
+
+function hideToast() {
+  if (!toast) return;
+  clearTimeout(toastTimer);
+  toast.classList.remove('show');
+  if (typeof toast.hidePopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+  }
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(stateStorageKey);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return;
+    state = {
+      ...DEFAULT_STATE,
+      ...parsed,
+      startDate: parseIsoDateUtc(parsed.startDate) ? parsed.startDate : DEFAULT_STATE.startDate,
+      taxForm: ['ryczalt', 'skala', 'liniowy'].includes(parsed.taxForm) ? parsed.taxForm : DEFAULT_STATE.taxForm,
+      monthlyRevenueGrosze: clampGrosze(parsed.monthlyRevenueGrosze, DEFAULT_STATE.monthlyRevenueGrosze),
+      monthlyCostGrosze: clampGrosze(parsed.monthlyCostGrosze, DEFAULT_STATE.monthlyCostGrosze),
+      mzpPrevRevenueGrosze: clampGrosze(parsed.mzpPrevRevenueGrosze, DEFAULT_STATE.mzpPrevRevenueGrosze),
+      mzpPrevIncomeGrosze: clampGrosze(parsed.mzpPrevIncomeGrosze, DEFAULT_STATE.mzpPrevIncomeGrosze),
+      mzpPrevDays: Math.min(366, Math.max(1, Math.round(Number(parsed.mzpPrevDays) || 365))),
+      viewMode: parsed.viewMode === 'monthly' ? 'monthly' : 'annual',
+      activeTab: ['forecast', 'inputs', 'schedule'].includes(parsed.activeTab) ? parsed.activeTab : 'forecast',
+      inspectIndex: Number.isInteger(parsed.inspectIndex) ? parsed.inspectIndex : null
+    };
+  } catch {
+    state = { ...DEFAULT_STATE };
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(stateStorageKey, JSON.stringify(state));
+  } catch {}
+}
+
+function syncInputsFromState() {
+  el('startDate').value = state.startDate;
+  el('monthlyRevenue').value = String(Math.round(state.monthlyRevenueGrosze / 100));
+  el('monthlyCosts').value = String(Math.round(state.monthlyCostGrosze / 100));
+  el('includeChorobowa').checked = Boolean(state.includeChorobowa);
+  el('skipUlga').checked = Boolean(state.skipUlga);
+  el('priorJdg60m').checked = Boolean(state.priorJdg60m);
+  el('formerEmployer').checked = Boolean(state.formerEmployer);
+  el('mzpEnabled').checked = Boolean(state.mzpEnabled);
+  el('mzpPrevRevenue').value = String(Math.round(state.mzpPrevRevenueGrosze / 100));
+  el('mzpPrevIncome').value = String(Math.round(state.mzpPrevIncomeGrosze / 100));
+  el('mzpPrevDays').value = String(state.mzpPrevDays);
+
+  for (const [id, tax] of [['taxRyczalt', 'ryczalt'], ['taxSkala', 'skala'], ['taxLiniowy', 'liniowy']]) {
+    el(id).setAttribute('aria-pressed', state.taxForm === tax ? 'true' : 'false');
+  }
+  el('costsField').hidden = state.taxForm === 'ryczalt';
+  el('viewAnnualBtn').setAttribute('aria-pressed', state.viewMode === 'annual' ? 'true' : 'false');
+  el('viewMonthlyBtn').setAttribute('aria-pressed', state.viewMode === 'monthly' ? 'true' : 'false');
+}
+
+function setActiveTab(tabName) {
+  state.activeTab = ['forecast', 'inputs', 'schedule'].includes(tabName) ? tabName : 'forecast';
+  const map = [
+    ['tabForecast', 'panelForecast', 'forecast'],
+    ['tabInputs', 'panelInputs', 'inputs'],
+    ['tabSchedule', 'panelSchedule', 'schedule']
+  ];
+  for (const [tabId, panelId, key] of map) {
+    const active = state.activeTab === key;
+    el(tabId).setAttribute('aria-selected', active ? 'true' : 'false');
+    el(panelId).classList.toggle('is-active', active);
+  }
+  if (state.activeTab === 'schedule' && el('scheduleDetails')) {
+    el('scheduleDetails').open = true;
+  }
+  saveState();
+}
+
+function renderForecast() {
+  const dict = t();
+  const fc = buildLadderForecast(state, {
+    inspectIndex: state.inspectIndex
+  });
+  currentForecast = fc;
+
+  // Law review-due banner (R130): stays non-blocking while reminding to check official rates
+  el('lawReviewBanner').hidden = !fc.reviewDue;
+
+  // Start-day bonus hint
+  el('bonusHint').textContent = fc.bonusMonth ? dict.bonusHintYes : dict.bonusHintNo;
+
+  const cur = fc.current;
+  const stageName = dict['stage_' + cur.stage];
+  const pill = el('heroStagePill');
+  pill.textContent = stageName;
+  pill.setAttribute('data-stage', cur.stage);
+
+  el('inspectMonthLabel').textContent = `${dict.monthPrefix} ${cur.monthNumber} · ${cur.ym}`;
+  el('monthPrev').disabled = cur.index <= 0;
+  el('monthNext').disabled = cur.index >= fc.months.length - 1;
+
+  el('heroTotal').textContent = formatPln(cur.totalGrosze, lastCode);
+  el('heroSubMeta').textContent = cur.projectedRates ? dict.projectedNote : `${cur.year}`;
+
+  el('bdSocial').textContent = formatPln(cur.social.total, lastCode);
+  el('bdHealth').textContent = formatPln(cur.healthGrosze, lastCode);
+  el('bdSavings').textContent = formatPln(fc.savingsVsDuzyGrosze, lastCode);
+
+  const s = cur.social;
+  el('socialBreakLine').textContent =
+    `${dict.socialBreakPrefix}: E ${formatPln(s.emerytalna, lastCode)} · R ${formatPln(s.rentowa, lastCode)} · W ${formatPln(s.wypadkowa, lastCode)} · C ${formatPln(s.chorobowa, lastCode)} · FP ${formatPln(s.funduszPracy, lastCode)}`;
+
+  const jumpText = el('nextJumpText');
+  if (fc.nextJump) {
+    const nj = fc.nextJump;
+    const tpl = nj.deltaGrosze >= 0 ? dict.nextJumpText : dict.nextJumpDropText;
+    const deltaFormatted = (nj.deltaGrosze >= 0 ? '' : '−') + formatPln(Math.abs(nj.deltaGrosze), lastCode);
+    jumpText.textContent = tpl
+      .replace('{m}', String(nj.monthsUntil))
+      .replace('{ym}', nj.ym)
+      .replace('{stage}', dict['stage_' + nj.toStage])
+      .replace('{delta}', deltaFormatted);
+  } else {
+    jumpText.textContent = dict.nextJumpNone;
+  }
+
+  // Ladder summary & proportional bar
+  el('ladderSummaryMeta').textContent = `${dict.ladderTotalLabel}: ${formatPln(fc.totalForecastGrosze, lastCode)}`;
+
+  const track = el('ladderTrack');
+  track.textContent = '';
+  for (const st of fc.stages) {
+    if (!st.active) continue;
+    const seg = document.createElement('div');
+    seg.className = 'ladder-seg';
+    seg.setAttribute('data-stage', st.id);
+    seg.style.flex = `${st.months} 1 0`;
+    track.append(seg);
+  }
+
+  const list = el('stageList');
+  list.textContent = '';
+  for (const st of fc.stages) {
+    const li = document.createElement('li');
+    li.className = 'stage-item';
+    if (st.id === cur.stage) li.classList.add('is-current');
+    if (!st.active) li.classList.add('is-skipped');
+
+    const dot = document.createElement('span');
+    dot.className = 'stage-dot';
+    dot.setAttribute('data-stage', st.id);
+
+    const info = document.createElement('div');
+    info.className = 'stage-info';
+
+    const titleLine = document.createElement('div');
+    titleLine.className = 'stage-title-line';
+    const nameEl = document.createElement('span');
+    nameEl.className = 'stage-name';
+    nameEl.textContent = dict['stage_' + st.id];
+
+    const tag = document.createElement('span');
+    tag.className = 'stage-tag';
+    if (!st.active) {
+      tag.textContent = st.skipReason ? (dict['skip_' + st.skipReason] || dict.statusSkipped) : dict.statusSkipped;
+    } else if (st.id === cur.stage) {
+      tag.textContent = dict.statusActive;
+    } else if (st.endIndex < cur.index) {
+      tag.textContent = dict.statusCompleted;
+      li.classList.add('is-completed');
+    } else {
+      tag.textContent = dict.statusUpcoming;
+    }
+    if (st.active) {
+      li.setAttribute('data-clickable', 'true');
+      li.addEventListener('click', () => {
+        state.inspectIndex = st.startIndex;
+        saveState();
+        renderForecast();
+      });
+    }
+    titleLine.append(nameEl, tag);
+
+    const sub = document.createElement('span');
+    sub.className = 'stage-sub tabular';
+    sub.textContent = st.active
+      ? `${st.startYm} → ${st.endYm} (${st.months} m) · ${dict['stageDesc_' + st.id]}`
+      : dict['stageDesc_' + st.id];
+
+    info.append(titleLine, sub);
+
+    const cost = document.createElement('div');
+    cost.className = 'stage-cost tabular';
+    const perMo = document.createElement('strong');
+    perMo.textContent = st.active ? `${formatPln(st.firstMonthTotalGrosze, lastCode)}/m` : '—';
+    const totalEl = document.createElement('small');
+    totalEl.textContent = st.active ? formatPln(st.stageTotalGrosze, lastCode) : '';
+    cost.append(perMo, totalEl);
+
+    li.append(dot, info, cost);
+    list.append(li);
+  }
+
+  renderSchedule(fc);
+}
+
+function renderSchedule(fc) {
+  const dict = t();
+  const head = el('scheduleHead');
+  const body = el('scheduleBody');
+  head.textContent = '';
+  body.textContent = '';
+
+  const trHead = document.createElement('tr');
+  const headers = state.viewMode === 'annual'
+    ? [
+        [dict.colYear, false],
+        [dict.colStage, false],
+        [dict.colMonths, true],
+        [dict.colSocial, true],
+        [dict.colHealth, true],
+        [dict.colTotal, true]
+      ]
+    : [
+        [dict.colMonth, false],
+        [dict.colStage, false],
+        [dict.colSocial, true],
+        [dict.colHealth, true],
+        [dict.colTotal, true]
+      ];
+  for (const [text, isNum] of headers) {
+    const th = document.createElement('th');
+    th.textContent = text;
+    if (isNum) th.className = 'num';
+    trHead.append(th);
+  }
+  head.append(trHead);
+
+  if (state.viewMode === 'annual') {
+    for (const yr of fc.years) {
+      const tr = document.createElement('tr');
+      const stageLabels = yr.stages.map(s => dict['stage_' + s]).join(' → ');
+      const cells = [
+        [String(yr.year), false],
+        [stageLabels, false],
+        [String(yr.months), true],
+        [formatPln(yr.socialTotalGrosze, lastCode), true],
+        [formatPln(yr.healthTotalGrosze, lastCode), true],
+        [formatPln(yr.totalGrosze, lastCode), true]
+      ];
+      for (const [text, isNum] of cells) {
+        const td = document.createElement('td');
+        td.textContent = text;
+        if (isNum) td.className = 'num';
+        tr.append(td);
+      }
+      body.append(tr);
+    }
+  } else {
+    for (const m of fc.months) {
+      const tr = document.createElement('tr');
+      const cells = [
+        [`#${m.monthNumber} · ${m.ym}`, false],
+        [dict['stage_' + m.stage], false],
+        [formatPln(m.social.total, lastCode), true],
+        [formatPln(m.healthGrosze, lastCode), true],
+        [formatPln(m.totalGrosze, lastCode), true]
+      ];
+      for (const [text, isNum] of cells) {
+        const td = document.createElement('td');
+        td.textContent = text;
+        if (isNum) td.className = 'num';
+        tr.append(td);
+      }
+      body.append(tr);
+    }
+  }
+}
 
 function translate() {
-  const code = choice || detectLanguage(navigator.languages, navigator.language);
-  const t = messages[code];
-  document.documentElement.lang = code;
-  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
-  language.options[0].textContent = t.auto;
+  lastCode = getLangCode();
+  const dict = t();
+  document.documentElement.lang = lastCode;
+  document.documentElement.dir = lastCode === 'ar' ? 'rtl' : 'ltr';
+  language.options[0].textContent = dict.auto;
   language.value = choice || 'auto';
-  for (const id of ['language','help','close']) el(id).setAttribute('aria-label',t[id]);
-  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+
+  for (const id of ['language', 'help', 'close']) {
+    el(id).setAttribute('aria-label', dict[id]);
+  }
+  el('monthPrev').setAttribute('aria-label', dict.monthPrev);
+  el('monthNext').setAttribute('aria-label', dict.monthNext);
+
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const key = node.dataset.text;
+    if (dict[key] !== undefined) node.textContent = dict[key];
+  }
   const moreApps = el('moreApps');
-  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+  if (moreApps) moreApps.setAttribute('aria-label', dict.moreAppsAria);
   const fb = el('feedback');
   if (fb) {
     const ver = typeof RELEASE === 'string' ? RELEASE : '';
-    const params = new URLSearchParams({ app: 'pl-zus-ulga', v: ver, lang: code });
+    const params = new URLSearchParams({ app: 'pl-zus-ulga', v: ver, lang: lastCode });
     fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
   }
+  renderForecast();
 }
-language.onchange = () => {
+
+function applyStateSnapshot(snapshot) {
+  state = { ...snapshot };
+  syncInputsFromState();
+  saveState();
+  renderForecast();
+}
+
+// Language selector
+language.addEventListener('change', () => {
   choice = matchLanguage(language.value);
   try {
-    if (choice) localStorage.setItem(storageKey, choice);
-    else localStorage.removeItem(storageKey);
+    if (choice) localStorage.setItem(langStorageKey, choice);
+    else localStorage.removeItem(langStorageKey);
   } catch {}
   if (location.protocol !== 'file:') {
     const url = new URL(location.href);
     url.searchParams.delete('lang');
-    history.replaceState(null,'',url);
+    history.replaceState(null, '', url);
   }
   translate();
-};
-window.addEventListener('languagechange',()=>{ if (!choice) translate(); });
-el('help').onclick = () => dialog.showModal();
-const shareBtn = el('share');
-if (shareBtn) {
-  // For result/interactive apps, move #share to the main page and include a readable summary (R053/R102).
-  shareBtn.onclick = async () => {
-    const code = choice || detectLanguage(navigator.languages, navigator.language);
-    const t = messages[code];
-    const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
-    const title = document.title;
-    const summary = url ? `${title} — ${url}` : title;
-    if (typeof navigator.share === 'function') {
-      try {
-        await navigator.share(url ? { title, text: title, url } : { title, text: title });
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
-      }
-    }
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      try {
-        await navigator.clipboard.writeText(summary);
-        showToast(t.shareCopied);
-        return;
-      } catch {}
-    }
-    try {
-      const area = document.createElement('textarea');
-      area.value = summary;
-      area.setAttribute('readonly', '');
-      area.style.position = 'fixed';
-      area.style.opacity = '0';
-      document.body.append(area);
-      area.select();
-      const ok = document.execCommand('copy');
-      area.remove();
-      showToast(ok ? t.shareCopied : t.shareFailed);
-    } catch {
-      showToast(t.shareFailed);
-    }
-  };
-}
-translate();
+});
+window.addEventListener('languagechange', () => { if (!choice) translate(); });
 
-// Replace this demo with the actual tool.
-let count = 0;
-const show = n => { count = n; el('value').textContent = String(n); };
-el('add').onclick = () => show(count + 1);
-el('subtract').onclick = () => show(count - 1);
-el('reset').onclick = () => show(0);
+// Help dialog & Share (R053: inside Help top)
+el('help').addEventListener('click', () => dialog.showModal());
+
+el('share').addEventListener('click', async () => {
+  const dict = t();
+  const fc = currentForecast || buildLadderForecast(state);
+  const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
+  const summaryLine = dict.shareSummary
+    .replace('{stage}', dict['stage_' + fc.current.stage])
+    .replace('{total}', formatPln(fc.current.totalGrosze, lastCode))
+    .replace('{savings}', formatPln(fc.savingsVsDuzyGrosze, lastCode));
+  const payloadText = url ? `${summaryLine} — ${url}` : summaryLine;
+
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share(url ? { title: dict.appTitle, text: summaryLine, url } : { title: dict.appTitle, text: summaryLine });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(payloadText);
+      showToast(dict.shareCopied);
+      return;
+    } catch {}
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = payloadText;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    showToast(ok ? dict.shareCopied : dict.shareFailed);
+  } catch {
+    showToast(dict.shareFailed);
+  }
+});
+
+// Mobile tabs
+el('tabForecast').addEventListener('click', () => setActiveTab('forecast'));
+el('tabInputs').addEventListener('click', () => setActiveTab('inputs'));
+el('tabSchedule').addEventListener('click', () => setActiveTab('schedule'));
+
+// Start date & date presets
+el('startDate').addEventListener('input', () => {
+  if (parseIsoDateUtc(el('startDate').value)) {
+    state.startDate = el('startDate').value;
+    state.inspectIndex = null;
+    saveState();
+    renderForecast();
+  }
+});
+
+el('presetFirstDay').addEventListener('click', () => {
+  const parsed = parseIsoDateUtc(state.startDate) || { year: 2026, month: 1, day: 1 };
+  state.startDate = formatIsoDateUtc(parsed.year, parsed.month, 1);
+  state.inspectIndex = null;
+  syncInputsFromState();
+  saveState();
+  renderForecast();
+});
+
+el('presetSecondDay').addEventListener('click', () => {
+  const parsed = parseIsoDateUtc(state.startDate) || { year: 2026, month: 1, day: 2 };
+  state.startDate = formatIsoDateUtc(parsed.year, parsed.month, 2);
+  state.inspectIndex = null;
+  syncInputsFromState();
+  saveState();
+  renderForecast();
+});
+
+el('presetToday').addEventListener('click', () => {
+  const now = new Date();
+  state.startDate = formatIsoDateUtc(now.getUTCFullYear(), now.getUTCMonth() + 1, now.getUTCDate());
+  state.inspectIndex = 0;
+  syncInputsFromState();
+  saveState();
+  renderForecast();
+});
+
+// Tax form buttons
+for (const [id, tax] of [['taxRyczalt', 'ryczalt'], ['taxSkala', 'skala'], ['taxLiniowy', 'liniowy']]) {
+  el(id).addEventListener('click', () => {
+    state.taxForm = tax;
+    syncInputsFromState();
+    saveState();
+    renderForecast();
+  });
+}
+
+// Monetary inputs (oninput live update without stealing focus)
+el('monthlyRevenue').addEventListener('input', () => {
+  state.monthlyRevenueGrosze = parsePlnToGrosze(el('monthlyRevenue').value, 0);
+  saveState();
+  renderForecast();
+});
+
+el('monthlyCosts').addEventListener('input', () => {
+  state.monthlyCostGrosze = parsePlnToGrosze(el('monthlyCosts').value, 0);
+  saveState();
+  renderForecast();
+});
+
+// Scenario presets
+el('presetStarter').addEventListener('click', () => {
+  state.monthlyRevenueGrosze = 950_000;
+  state.monthlyCostGrosze = 120_000;
+  state.skipUlga = false;
+  state.priorJdg60m = false;
+  state.formerEmployer = false;
+  state.mzpEnabled = true;
+  state.mzpPrevRevenueGrosze = 11_400_000;
+  state.mzpPrevIncomeGrosze = 8_400_000;
+  syncInputsFromState();
+  saveState();
+  renderForecast();
+});
+
+el('presetIt').addEventListener('click', () => {
+  state.monthlyRevenueGrosze = 1_500_000;
+  state.monthlyCostGrosze = 150_000;
+  state.mzpPrevRevenueGrosze = 18_000_000;
+  state.mzpPrevIncomeGrosze = 16_200_000;
+  syncInputsFromState();
+  saveState();
+  renderForecast();
+});
+
+el('presetHigh').addEventListener('click', () => {
+  state.monthlyRevenueGrosze = 2_600_000;
+  state.monthlyCostGrosze = 250_000;
+  state.mzpPrevRevenueGrosze = 31_200_000;
+  state.mzpPrevIncomeGrosze = 28_200_000;
+  syncInputsFromState();
+  saveState();
+  renderForecast();
+});
+
+// Checkboxes & Mały ZUS Plus inputs
+el('includeChorobowa').addEventListener('change', () => {
+  state.includeChorobowa = el('includeChorobowa').checked;
+  saveState();
+  renderForecast();
+});
+
+el('skipUlga').addEventListener('change', () => {
+  state.skipUlga = el('skipUlga').checked;
+  saveState();
+  renderForecast();
+});
+
+el('priorJdg60m').addEventListener('change', () => {
+  state.priorJdg60m = el('priorJdg60m').checked;
+  saveState();
+  renderForecast();
+});
+
+el('formerEmployer').addEventListener('change', () => {
+  state.formerEmployer = el('formerEmployer').checked;
+  saveState();
+  renderForecast();
+});
+
+el('mzpEnabled').addEventListener('change', () => {
+  state.mzpEnabled = el('mzpEnabled').checked;
+  saveState();
+  renderForecast();
+});
+
+el('mzpPrevRevenue').addEventListener('input', () => {
+  state.mzpPrevRevenueGrosze = parsePlnToGrosze(el('mzpPrevRevenue').value, 0);
+  saveState();
+  renderForecast();
+});
+
+el('mzpPrevIncome').addEventListener('input', () => {
+  state.mzpPrevIncomeGrosze = parsePlnToGrosze(el('mzpPrevIncome').value, 0);
+  saveState();
+  renderForecast();
+});
+
+el('mzpPrevDays').addEventListener('input', () => {
+  const n = Math.round(Number(el('mzpPrevDays').value) || 0);
+  state.mzpPrevDays = Math.min(366, Math.max(1, n));
+  saveState();
+  renderForecast();
+});
+
+// Month inspector stepper
+el('monthPrev').addEventListener('click', () => {
+  const curIdx = currentForecast ? currentForecast.inspectIndex : 0;
+  state.inspectIndex = Math.max(0, curIdx - 1);
+  saveState();
+  renderForecast();
+});
+
+el('monthNext').addEventListener('click', () => {
+  const curIdx = currentForecast ? currentForecast.inspectIndex : 0;
+  const maxIdx = currentForecast ? currentForecast.months.length - 1 : 71;
+  state.inspectIndex = Math.min(maxIdx, curIdx + 1);
+  saveState();
+  renderForecast();
+});
+
+el('monthTodayBtn').addEventListener('click', () => {
+  state.inspectIndex = null;
+  saveState();
+  renderForecast();
+});
+
+// Load sample & Reset with Undo Toast
+el('loadSampleBtn').addEventListener('click', () => {
+  previousSnapshot = { ...state };
+  const sample = {
+    ...DEFAULT_STATE,
+    startDate: '2025-07-02',
+    taxForm: 'ryczalt',
+    monthlyRevenueGrosze: 950_000,
+    mzpEnabled: true,
+    mzpPrevRevenueGrosze: 11_400_000,
+    mzpPrevIncomeGrosze: 8_400_000,
+    mzpPrevDays: 365,
+    viewMode: state.viewMode,
+    activeTab: state.activeTab
+  };
+  applyStateSnapshot(sample);
+  showToast(t().sampleLoaded, {
+    onUndo: () => { if (previousSnapshot) applyStateSnapshot(previousSnapshot); }
+  });
+});
+
+el('resetBtn').addEventListener('click', () => {
+  previousSnapshot = { ...state };
+  applyStateSnapshot({ ...DEFAULT_STATE });
+  showToast(t().resetDone, {
+    onUndo: () => { if (previousSnapshot) applyStateSnapshot(previousSnapshot); }
+  });
+});
+
+// Schedule view & Export CSV / Print A4
+el('viewAnnualBtn').addEventListener('click', () => {
+  state.viewMode = 'annual';
+  syncInputsFromState();
+  saveState();
+  renderForecast();
+});
+
+el('viewMonthlyBtn').addEventListener('click', () => {
+  state.viewMode = 'monthly';
+  syncInputsFromState();
+  saveState();
+  renderForecast();
+});
+
+el('exportCsvBtn').addEventListener('click', () => {
+  const fc = currentForecast || buildLadderForecast(state);
+  const csv = buildForecastCsv(fc);
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.setAttribute('href', url);
+  a.setAttribute('download', `pl-zus-ulga-${fc.config.startDate}.csv`);
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(t().csvExported);
+});
+
+let scheduleWasOpenBeforePrint = null;
+function prepareScheduleForPrint() {
+  const details = el('scheduleDetails');
+  if (!details) return;
+  if (scheduleWasOpenBeforePrint === null) scheduleWasOpenBeforePrint = details.open;
+  details.open = true;
+}
+function restoreScheduleAfterPrint() {
+  const details = el('scheduleDetails');
+  if (!details || scheduleWasOpenBeforePrint === null) return;
+  details.open = scheduleWasOpenBeforePrint;
+  scheduleWasOpenBeforePrint = null;
+}
+window.addEventListener('beforeprint', prepareScheduleForPrint);
+window.addEventListener('afterprint', restoreScheduleAfterPrint);
+
+el('printBtn').addEventListener('click', () => {
+  prepareScheduleForPrint();
+  showToast(t().printToast);
+  if (typeof window.print === 'function') {
+    try { window.print(); } catch {}
+  }
+});
+
+// Boot
+loadState();
+syncInputsFromState();
+setActiveTab(state.activeTab);
+translate();
 </script>
 </body>
 </html>

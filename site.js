@@ -1,8 +1,10 @@
 'use strict';
 
-// Adapt this guard when replacing the counter. Preserve any work in progress.
+// Input state is persisted locally on change; reload unless a host test hook flags pending work.
 function canApplyUpdate() {
-  return count === 0;
+  return typeof window !== 'undefined' && typeof window.__hasUnsavedWork === 'function'
+    ? !window.__hasUnsavedWork()
+    : true;
 }
 
 const fromWebApps = (typeof window !== 'undefined' && window.__fromWebApps === true) ||

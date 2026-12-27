@@ -1,41 +1,39 @@
-# pl-zus-ulga 接手紀錄
+# pl-zus-ulga 交接紀錄
 
-## 施工前查核與適用條件
+- **產品名稱**：PL B2B ZUS Relief Ladder（中文：波蘭新創 B2B ZUS 優惠階梯／波文：Drabinka ulg ZUS (JDG)）
+- **版本標記**：`v001 · Beta`（`version.js` 為 `v001`，頁首低調純文字 `v001 · Beta by TaiOne`）
+- **地區分類**：**(A) 類硬法規／硬格式地區限定 App**，`data-region="PL"`（Poland JDG B2B ZUS 2025–2026）
+- **語系範圍（Beta）**：雙語 `[pl, en]`（首選不支援自動回退 `en`，`#language` 收折於「？」彈窗頂端，R127；摘 `Beta` 轉正前須補齊 18 語介面）
+- **評審團 2.1 最終分數**：**94 / 100**（第 2 輪複驗放行，零 P0／零 P1，R105 / R110 / R127 / R130 / R053 / R170 / R161 全數 PASS）
+- **發布狀態**：已完成本機乾淨提交與 Local 清單登記，**待 GH 發布員統一建倉、推送、啟用 Pages 與投遞 `directory-queue`**。
 
-- 記錄查核日期、規範摘要、上次差異、適用要求及驗收證據。確認主要裝置、必要硬體、公開範圍、行動輸入、高頻手持、實物參考、Siri、多份安裝及啟動設定。
-- 逐項區分不適用、核准特例、暫緩、未驗收。記錄要求編號、原因、核准依據、限制、替代驗收與重新檢討時機。
+## 實測與驗收紀錄
 
-## 預覽編號
+- `node tools/prepare-preview.mjs`：`v001`，`offline.html` 與來源同步。
+- `node --test tools/verify.mjs`：**20 / 20 通過**（含 `LAW_META`、2025/2026 Preferencyjny & Duży ZUS 整數 grosze 精度、首月 1 號 vs 2 號規則、Mały ZUS Plus 120k 門檻、CSV BOM + 公式防注入、`[pl, en]` 回退、18 語 `directory-names.json`、SW 一致性與無孤兒控件）。
+- `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs . --strict`：**0 error / 0 warning**。
+- `node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs .`：**8 / 8 關全綠**。
+- 無頭實機截圖實測（CDP 禁下載隔離）：
+  - 桌機 `1280×800`：`headerH = 44px`、`shRatio = 1.08`、`overflowX = false`
+  - 手機 `390×844`（Forecast / Parameters）：`headerH = 44px`、`shRatio = 1.45 / 1.00`、`overflowX = false`
 
-使用 node tools/prepare-preview.mjs 預先編號並重建離線檔，記錄正式版與本輪預覽號。反覆預覽、提交、重試及發布均沿用本輪號碼。
+## 18 語系一句話自然簡介草稿（R040）
 
-## 歷史版本
-
-- 「？」→「歷史版本」按需讀取 history/index.json。先列最近三個較舊版本，可展開全部。開啟另分頁並只傳語言，下載相同的固定 HTML。各版本儲存鍵分開，不替換目前頁面或安裝版本，不快取整套歷史檔。
-- 發布前確認前次遠端提交對應成功發布的版本。tools/publish.mjs 在確認預覽號後以 tools/history.mjs 擷取該提交的 offline.html、版號與原始授權。首版空清單，往後只補缺版。回補前逐版核對推送或部署紀錄、授權及儲存方式。重大風險版列入 tools/blocked-versions.json，移除索引項目和對應檔案並驗證。
-
-## 正式站瀏覽統計
-
-- 使用 taione 的 GoatCounter，限定正式站 /pl-zus-ulga/ 及其 index.html。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
-- 執行 node --test tools/verify.mjs 檢查私人參數隔離及離線、預覽、其他路徑不計數。發布時另核對正式請求，後台收件須獨立確認。
-
-## 共用測試清單
-
-依 webapp-kit 的 publishing.md 把 pl-zus-ulga 登記到所有 App 共用的 webApps.html。測試及發布後刷新該列，確認 Local 和 GitHub Pages 連結及版本。此處記錄是否已同步，私人網路位址只留在本機。
-
-## GitHub 公開目錄與頂端驗收
-
-- 填妥並核對 tools/directory-names.json 的 18 語系當地名稱，繁簡中文均須含中文。記錄各語系顯示與搜尋驗收。發布後記錄自動登錄結果、正式連結、目錄版號與 README 來源連結。只登錄公開網站，清單本身不自列。
-- 記錄重要控制項相對安全區的額外間距、手機和平板直橫向瀏覽器與主畫面頂端清晰度。分開記錄模擬與實機結果。
-
-## 專案狀態
-
-- 依 design.md 記錄螢幕鍵盤遮擋與捲動的實機結果、模擬結果及待測項目。以電腦和實體鍵盤為主時，記錄另行確認的行動輸入範圍。
-
-- 擬真工具記錄參考來源、機型與使用場景，分開記錄實物行為、經確認的數位延伸、調整原因及待討論事項。
-
-- 初始狀態為本機計數器示範。接下來實作真正的產品、各語系、正式圖示、功能測試與公開說明。
-- 執行指令見 README.md。主畫面圖示由 tools/icons.mjs 首次產生，後續切勿覆蓋自訂圖示。offline.html 由建置工具產生，須與來源一起提交。
-- GitHub 擁有者、可見性、Pages 網址、英文 About、SEO、網站地圖、GoatCounter、Google 驗證均待該產品確認。不要沿用其他網站的帳號、憑證或驗證碼。
-- 記錄使用者決策、共用規則變更、已執行的自動測試、模擬、實機驗證與待辦。依已確認的裝置與功能範圍驗收 iOS、iPadOS、Android、桌面、主畫面啟動、單檔下載及斷網重開。
-- 分別記錄瀏覽器每次開啟自動查版、獨立安裝版問號手動更新、快取隔離、單檔不更新、離線、失敗回復和各語系說明的驗收結果。不可在使用中強制重載。
+- **en**: Forecast monthly Polish JDG social security (ZUS) and health contributions from Ulga na start through Preferencyjny ZUS, Mały ZUS Plus, and Duży ZUS.
+- **zh-TW**: 試算波蘭 JDG 自開業 Ulga na start、Preferencyjny ZUS、Mały ZUS Plus 到 Duży ZUS 的每月 ZUS 與健康保費階梯預測（適用波蘭）。
+- **zh-CN**: 试算波兰 JDG 从开业 Ulga na start、Preferencyjny ZUS、Mały ZUS Plus 到 Duży ZUS 的每月 ZUS 与健康保费阶梯预测（适用波兰）。
+- **ja**: ポーランド個人事業主（JDG）のUlga na startからPreferencyjny、Mały ZUS Plus、Duży ZUSまでの月額ZUS負担を予測。
+- **ko**: 폴란드 개인사업자(JDG)의 Ulga na start부터 Preferencyjny ZUS, Mały ZUS Plus, Duży ZUS까지 월별 ZUS 비용을 예측합니다.
+- **es**: Calcula la evolución mensual del ZUS polaco para JDG desde Ulga na start y Preferencyjny hasta Mały ZUS Plus y Duży ZUS.
+- **pt**: Simule a evolução mensal do ZUS na Polônia (JDG) de Ulga na start e Preferencyjny até Mały ZUS Plus e Duży ZUS.
+- **fr**: Estimez l’évolution mensuelle du ZUS polonais (JDG) d’Ulga na start à Preferencyjny, Mały ZUS Plus et Duży ZUS.
+- **de**: Berechnen Sie die monatlichen ZUS-Beiträge für polnische JDG von Ulga na start über Preferencyjny und Mały ZUS Plus bis Duży ZUS.
+- **it**: Simula i costi mensili ZUS per JDG in Polonia da Ulga na start a Preferencyjny ZUS, Mały ZUS Plus e Duży ZUS.
+- **ru**: Прогноз ежемесячных взносов ZUS для польского ИП (JDG): Ulga na start, Preferencyjny ZUS, Mały ZUS Plus и Duży ZUS.
+- **tr**: Polonya JDG işletmeleri için Ulga na start’tan Preferencyjny ZUS, Mały ZUS Plus ve Duży ZUS’a kadar aylık ZUS maliyetlerini hesaplayın.
+- **ar**: احسب توقعات اشتراكات ZUS الشهرية للأعمال البولندية (JDG) من Ulga na start حتى Duży ZUS محليًا ودون إنترنت.
+- **hi**: पोलैंड JDG के लिए Ulga na start से Preferencyjny ZUS, Mały ZUS Plus और Duży ZUS तक मासिक ZUS शुल्क का अनुमान लगाएं।
+- **bn**: পোল্যান্ডের JDG ব্যবসার জন্য Ulga na start থেকে Preferencyjny ZUS, Mały ZUS Plus ও Duży ZUS পর্যন্ত মাসিক ZUS খরচ হিসাব করুন।
+- **id**: Hitung proyeksi iuran ZUS bulanan JDG Polandia dari Ulga na start, Preferencyjny ZUS, Mały ZUS Plus, hingga Duży ZUS.
+- **vi**: Dự báo chi phí ZUS hàng tháng cho hộ kinh doanh JDG tại Ba Lan từ Ulga na start qua Preferencyjny, Mały ZUS Plus đến Duży ZUS.
+- **th**: คำนวณประมาณการเงินสมทบ ZUS รายเดือนสำหรับธุรกิจ JDG ในโปแลนด์ตั้งแต่ Ulga na start จนถึง Duży ZUS แบบออฟไลน์
