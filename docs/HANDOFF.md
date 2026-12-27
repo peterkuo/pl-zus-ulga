@@ -37,3 +37,11 @@
 - **id**: Hitung proyeksi iuran ZUS bulanan JDG Polandia dari Ulga na start, Preferencyjny ZUS, Mały ZUS Plus, hingga Duży ZUS.
 - **vi**: Dự báo chi phí ZUS hàng tháng cho hộ kinh doanh JDG tại Ba Lan từ Ulga na start qua Preferencyjny, Mały ZUS Plus đến Duży ZUS.
 - **th**: คำนวณประมาณการเงินสมทบ ZUS รายเดือนสำหรับธุรกิจ JDG ในโปแลนด์ตั้งแต่ Ulga na start จนถึง Duży ZUS แบบออฟไลน์
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-27T17:43:28.978Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/pl-zus-ulga（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/pl-zus-ulga/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs pl-zus-ulga --sync --queue` 投遞至 `webApps` 待合批收錄。
