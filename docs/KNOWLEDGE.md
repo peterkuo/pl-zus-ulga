@@ -1,6 +1,6 @@
 # pl-zus-ulga 專案知識庫
 
-> 最後壓縮日期：2026-12-27
+> 最後壓縮日期：2027-01-01
 > 本檔為 `pl-zus-ulga` 專案專屬知識（純標準 Markdown、隨專案 Git 保存，換任何 AI 皆可無痛接手；壓縮後建議 ≤ 150 行）。
 
 ## ⚠️ 待裁決衝突／待確認是否過時
@@ -33,7 +33,9 @@
 
 ### 踩坑與解法
 - `2026-12-27`｜`site.js` 母版殘留 `count` 變數｜`template/site.js` 預設 `canApplyUpdate()` 依賴計數器變數 `count === 0`，改名為 `window.__hasUnsavedWork` 掛鉤後消除安裝版手動更新 `ReferenceError` `[promote:global]`。
-- `2026-12-27`｜R105 限縮 `@media screen` 後的列印滲漏｜`@media print` 須補 `[hidden]:not(.panel) { display: none !important; }`，否則 `.review-banner` 與隱藏 `#costsField` 會覆蓋 UA `[hidden]` 印出於 A4 紙面 `[promote:family]`。
+- `2026-12-27`｜R105 限縮 `@media screen` 後的列印滲漏｜`@media print` 須保留 `[hidden] { display: none !important; }`（位於 `.panel, .panel[hidden]` 之前）及 `[hidden]:not(.panel)`，否則 `.review-banner` 與隱藏 `#costsField` 會印出，並會觸發 `stability-lint --strict` `css-print-hidden-guard` 警告（`v002` 已修補歸零） `[promote:family]`。
+- `2027-01-01`｜`calculator-kit` `const`／`logic.if` 直接回傳 `$p.*` 字串型態｜`engine.mjs` 的 `resolveToken` 讀取 JSON `params` 時回傳字串（如 `"49835"`），若未經 `math.*` 節點直接輸出為 `money`/`integer`，自動產生的 `batch-probes.mjs` 嚴格比對會失敗（`'49835' !== 49835`）。在 `descriptor.json` 以 `math.add(..., { int: "0" })` 正規化為 BigInt 即可無痛對齊，並已投遞共通規範提案 `[promote:family]`。
+- `2027-01-01`｜`v002` A 軌 `calculator-kit` 單一引擎架構與 `PL-ZUS-ULGA-P1-001`｜`calc.js` 改為 `CalculatorKit` + `CalculatorDescriptor` 單一引擎轉接層（`calc-kit.js` / `calc-descriptor.js` 置於 `calc.js` 之前並同步列入 `sw.js` 與 `offline.html`）；保留 `pl-zus-ulga.state.v1` 原鍵與 `reviewDue: 2027-01-01`（不因換代順延），完整保留 `PL-ZUS-ULGA-P1-001` 清空起日撤下預測護欄。
 
 ### 🚫 故意不做／已否決方案
 - `2026-12-27`｜不將 4 階段結果與明細表同時預設攤平於桌機右欄｜會使 `1280×800` `shRatio` 升至 `1.45`，改為折疊 `#scheduleDetails` 並於列印與手機分頁自動展開。

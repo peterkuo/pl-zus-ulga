@@ -716,3 +716,75 @@ loadState();
 syncInputsFromState();
 setActiveTab(state.activeTab);
 translate();
+
+// Keep incomplete edits out of the calculation and saved settings.
+(() => {
+  const fields = ["startDate"].map(id => document.getElementById(id));
+  const drafts = new Map();
+  const outputs = document.querySelectorAll('#panelForecast,#panelSchedule');
+  const actions = '#exportCsvBtn,#printBtn';
+  const paused = new Map();
+  function refresh() {
+    const invalid = drafts.size > 0;
+    for (const output of outputs) output.classList.toggle('pending-input', invalid);
+    for (const button of document.querySelectorAll(actions)) {
+      if (invalid) {
+        if (!paused.has(button)) paused.set(button, button.disabled);
+        button.disabled = true;
+      } else if (paused.has(button)) {
+        button.disabled = paused.get(button);
+        paused.delete(button);
+      }
+    }
+    for (const input of fields) {
+      const id = input.id + 'DraftError';
+      if (!drafts.has(input)) {
+        document.getElementById(id)?.remove();
+        input.removeAttribute('aria-errormessage');
+        input.removeAttribute('aria-invalid');
+        continue;
+      }
+      if (input.value !== drafts.get(input)) input.value = drafts.get(input);
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-errormessage', id);
+      if (!document.getElementById(id)) {
+        const warning = document.createElement('small');
+        warning.id = id;
+        warning.setAttribute('role', 'alert');
+        warning.textContent = '⚠ 📅';
+        input.insertAdjacentElement('afterend', warning);
+      }
+    }
+  }
+  function validate(event) {
+    const input = event.target;
+    if (!fields.includes(input)) {
+      if (drafts.size) queueMicrotask(refresh);
+      return;
+    }
+    const raw = input.value.trim();
+    const valid = raw !== '' && Number.isFinite(input.valueAsNumber);
+    if (valid) {
+      drafts.delete(input);
+      refresh();
+    } else {
+      drafts.set(input, input.value);
+      refresh();
+      event.stopImmediatePropagation();
+    }
+  }
+  for (const type of ['input', 'change']) document.addEventListener(type, validate, true);
+  for (const type of ['blur', 'focus']) document.addEventListener(type, event => {
+    if (drafts.has(event.target)) event.stopImmediatePropagation();
+  }, true);
+  document.addEventListener('click', event => {
+    if (!drafts.size) return;
+    if (paused.size && event.target.closest(actions)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
+    if (event.target.closest('button[id*="reset" i],button[id*="sample" i],[id^="preset"]')) drafts.clear();
+    queueMicrotask(refresh);
+  }, true);
+})();

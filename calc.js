@@ -1,48 +1,79 @@
 'use strict';
 
 // Poland JDG B2B ZUS Relief Ladder calculation engine (2025–2026 statutory figures).
-// All currency values use integer grosze (1 PLN = 100 groszy) to avoid floating-point drift.
-// All calendar month arithmetic uses Date.UTC() to stay immune to DST transitions.
+// Single-engine adapter backed by self-contained calculator-kit (calc-kit.js + calc-descriptor.js).
+// All statutory calculations run in exact BigInt grosze (1 PLN = 100 groszy) with Date.UTC() month arithmetic.
+
+const _CK = (typeof module === 'object' && module.exports)
+  ? require('./calc-kit.js')
+  : (typeof globalThis !== 'undefined' ? globalThis.CalculatorKit : null);
+const _DESC = (typeof module === 'object' && module.exports)
+  ? require('./calc-descriptor.js')
+  : (typeof globalThis !== 'undefined' ? globalThis.CalculatorDescriptor : null);
+
+if (!_CK || !_DESC) {
+  throw new Error('pl-zus-ulga: calc-kit.js and calc-descriptor.js must be loaded before calc.js');
+}
+
+const _ENGINE = _CK.createCalculatorEngine(_DESC);
+const _P2025 = _DESC.params.pl2025;
+const _P2026 = _DESC.params.pl2026;
+const _toInt = v => (typeof v === 'bigint' ? _CK.toSafeIntegerOrThrow(v) : Number(v));
+
+const ENGINE_VERSION = _CK.ENGINE_VERSION;
 
 const LAW_META = Object.freeze({
-  region: 'PL',
-  taxYear: '2025-2026',
-  effectiveFrom: '2025-01-01',
-  reviewDue: '2027-01-01',
-  authority: 'Zakład Ubezpieczeń Społecznych (ZUS) / biznes.gov.pl',
-  officialUrl: 'https://www.zus.pl/firmy/przedsiebiorcy/ulgi'
+  region: _DESC.LAW_META.region,
+  jurisdiction: _DESC.LAW_META.jurisdiction,
+  taxYear: _DESC.LAW_META.taxYear,
+  effectiveFrom: _DESC.LAW_META.effectiveFrom,
+  effectiveTo: _DESC.LAW_META.effectiveTo,
+  reviewDue: _DESC.LAW_META.reviewDue,
+  authority: _DESC.LAW_META.authority,
+  officialUrl: _DESC.LAW_META.officialUrl,
+  timeZone: _DESC.LAW_META.timeZone
 });
 
 const ZUS_RATES = Object.freeze({
   2025: Object.freeze({
     year: 2025,
-    minWageGrosze: 466_600,       // 4 666,00 zł
-    avgWageGrosze: 867_300,       // 8 673,00 zł
-    minHealthGrosze: 31_496,      // 9% * 75% * 4 666 zł
-    ryczaltHealth: Object.freeze([46_166, 76_943, 138_497]) // <=60k, 60k-300k, >300k
+    minWageGrosze: _toInt(_P2025.minWageGrosze),
+    avgWageGrosze: _toInt(_P2025.avgWageGrosze),
+    minHealthGrosze: _toInt(_P2025.minHealthGrosze),
+    ryczaltHealth: Object.freeze([
+      _toInt(_P2025.ryczaltHealthLow),
+      _toInt(_P2025.ryczaltHealthMid),
+      _toInt(_P2025.ryczaltHealthHigh)
+    ])
   }),
   2026: Object.freeze({
     year: 2026,
-    minWageGrosze: 480_600,       // 4 806,00 zł
-    avgWageGrosze: 942_000,       // 9 420,00 zł
-    minHealthGrosze: 43_254,      // 9% * 100% * 4 806 zł
-    ryczaltHealth: Object.freeze([49_835, 83_058, 149_504]) // <=60k, 60k-300k, >300k
+    minWageGrosze: _toInt(_P2026.minWageGrosze),
+    avgWageGrosze: _toInt(_P2026.avgWageGrosze),
+    minHealthGrosze: _toInt(_P2026.minHealthGrosze),
+    ryczaltHealth: Object.freeze([
+      _toInt(_P2026.ryczaltHealthLow),
+      _toInt(_P2026.ryczaltHealthMid),
+      _toInt(_P2026.ryczaltHealthHigh)
+    ])
   })
 });
 
-// Contribution rates in basis points (10000 = 100.00%).
+// Contribution rates in basis points (10000 = 100.00%) read directly from descriptor.
 const CONTRIB_BPS = Object.freeze({
-  emerytalna: 1952,     // 19.52%
-  rentowa: 800,         //  8.00%
-  wypadkowa: 167,       //  1.67% (standard for <= 9 insured)
-  chorobowa: 245,       //  2.45% (voluntary)
-  funduszPracy: 245     //  2.45% (when base >= minimalne wynagrodzenie)
+  emerytalna: _toInt(_P2026.emerytalnaBps),
+  rentowa: _toInt(_P2026.rentowaBps),
+  wypadkowa: _toInt(_P2026.wypadkowaBps),
+  chorobowa: _toInt(_P2026.chorobowaBps),
+  funduszPracy: _toInt(_P2026.fpBps)
 });
 
-const MZP_REVENUE_LIMIT_GROSZE = 12_000_000; // 120 000,00 zł/yr
-const RYC_LOW_LIMIT_GROSZE = 6_000_000;      //  60 000,00 zł/yr
-const RYC_MID_LIMIT_GROSZE = 30_000_000;     // 300 000,00 zł/yr
-const MAX_PLN_GROSZE = 100_000_000_00;       // 100M zł guard
+const MZP_REVENUE_LIMIT_GROSZE = _toInt(_P2026.mzpRevLimitGrosze);
+const RYC_LOW_LIMIT_GROSZE = _toInt(_P2026.rycLowLimitGrosze);
+const RYC_MID_LIMIT_GROSZE = _toInt(_P2026.rycMidLimitGrosze);
+const SKALA_HEALTH_BPS = _toInt(_P2026.skalaHealthBps);
+const LINIOWY_HEALTH_BPS = _toInt(_P2026.liniowyHealthBps);
+const MAX_PLN_GROSZE = _toInt(_P2026.maxPlnGrosze);
 
 const STAGE_IDS = Object.freeze(['ulga', 'preferencyjny', 'maly_zus_plus', 'duzy_zus']);
 
@@ -93,10 +124,21 @@ function getYearRates(year) {
   return { ...ZUS_RATES[2026], projected: year > 2026 };
 }
 
+function evalDateForYear(year) {
+  return year <= 2025 ? '2025-06-01' : '2026-06-01';
+}
+
 function clampGrosze(val, fallback = 0) {
   const n = Number(val);
   if (!Number.isFinite(n)) return fallback;
   return Math.min(MAX_PLN_GROSZE, Math.max(0, Math.round(n)));
+}
+
+function groszeToDecimalString(grosze) {
+  const g = clampGrosze(grosze, 0);
+  const zl = Math.floor(g / 100);
+  const gr = String(g % 100).padStart(2, '0');
+  return `${zl}.${gr}`;
 }
 
 function parsePlnToGrosze(raw, fallbackGrosze = 0) {
@@ -120,12 +162,46 @@ function formatPln(grosze, lang = 'pl') {
   return `${sign}${intStr}${sep}${gr} zł`;
 }
 
-function pctOf(grosze, bps) {
-  return Math.round((grosze * bps) / 10000);
+function pctOfExact(grosze, bps) {
+  return _toInt(_CK.divRoundBigInt(BigInt(Math.round(grosze)) * BigInt(bps), 10000n, 'HALF_UP'));
+}
+
+function evaluateStatutoryMonth(input = {}, evaluationDate = '2026-06-01') {
+  const res = _ENGINE.evaluate(input, { evaluationDate });
+  if (!res.actionsAllowed || !res.snapshot) {
+    throw new Error(`pl-zus-ulga engine evaluation failed (${res.errorField || 'input'}: ${res.reason || res.status})`);
+  }
+  const o = res.snapshot.outputs;
+  return {
+    ruleSetId: res.snapshot.ruleSetId,
+    evaluationDate: res.snapshot.evaluationDate,
+    socialBaseGrosze: _toInt(o.socialBaseGrosze),
+    emerytalnaGrosze: _toInt(o.emerytalnaGrosze),
+    rentowaGrosze: _toInt(o.rentowaGrosze),
+    wypadkowaGrosze: _toInt(o.wypadkowaGrosze),
+    chorobowaGrosze: _toInt(o.chorobowaGrosze),
+    funduszPracyGrosze: _toInt(o.funduszPracyGrosze),
+    deductibleSocialGrosze: _toInt(o.deductibleSocialGrosze),
+    socialGrosze: _toInt(o.socialGrosze),
+    minHealthGrosze: _toInt(o.minHealthGrosze),
+    healthBaseGrosze: _toInt(o.healthBaseGrosze),
+    ryczaltTier: _toInt(o.ryczaltTier),
+    healthGrosze: _toInt(o.healthGrosze),
+    totalGrosze: _toInt(o.totalGrosze),
+    duzySocialGrosze: _toInt(o.duzySocialGrosze),
+    baselineHealthGrosze: _toInt(o.baselineHealthGrosze),
+    baselineTotalGrosze: _toInt(o.baselineTotalGrosze),
+    savingsMonthlySocialGrosze: _toInt(o.savingsMonthlySocialGrosze),
+    savingTotalGrosze: _toInt(o.savingTotalGrosze),
+    mzpEligible: Boolean(o.mzpEligible),
+    mzpRevCapGrosze: _toInt(o.mzpRevCapGrosze),
+    mzpBaseGrosze: _toInt(o.mzpBaseGrosze)
+  };
 }
 
 function calcSocialFromBase(baseGrosze, yearRates, includeChorobowa = true) {
-  if (baseGrosze <= 0) {
+  const base = Math.round(Number(baseGrosze) || 0);
+  if (base <= 0) {
     return {
       baseGrosze: 0,
       emerytalna: 0,
@@ -137,57 +213,79 @@ function calcSocialFromBase(baseGrosze, yearRates, includeChorobowa = true) {
       total: 0
     };
   }
-  const emerytalna = pctOf(baseGrosze, CONTRIB_BPS.emerytalna);
-  const rentowa = pctOf(baseGrosze, CONTRIB_BPS.rentowa);
-  const wypadkowa = pctOf(baseGrosze, CONTRIB_BPS.wypadkowa);
-  const chorobowa = includeChorobowa ? pctOf(baseGrosze, CONTRIB_BPS.chorobowa) : 0;
-  const funduszPracy = baseGrosze >= yearRates.minWageGrosze
-    ? pctOf(baseGrosze, CONTRIB_BPS.funduszPracy)
-    : 0;
+  const yr = yearRates || ZUS_RATES[2026];
+  const evalDate = evalDateForYear(yr.year || 2026);
+  const prefBase = _toInt(_CK.divRoundBigInt(BigInt(yr.minWageGrosze) * 30n, 100n, 'HALF_UP'));
+  const duzyBase = _toInt(_CK.divRoundBigInt(BigInt(yr.avgWageGrosze) * 60n, 100n, 'HALF_UP'));
+  if (base === prefBase || base === duzyBase) {
+    const out = evaluateStatutoryMonth({
+      stage: base === prefBase ? 'preferencyjny' : 'duzy_zus',
+      includeSickness: Boolean(includeChorobowa)
+    }, evalDate);
+    return {
+      baseGrosze: out.socialBaseGrosze,
+      emerytalna: out.emerytalnaGrosze,
+      rentowa: out.rentowaGrosze,
+      wypadkowa: out.wypadkowaGrosze,
+      chorobowa: out.chorobowaGrosze,
+      funduszPracy: out.funduszPracyGrosze,
+      deductibleSocial: out.deductibleSocialGrosze,
+      total: out.socialGrosze
+    };
+  }
+  const emerytalna = pctOfExact(base, CONTRIB_BPS.emerytalna);
+  const rentowa = pctOfExact(base, CONTRIB_BPS.rentowa);
+  const wypadkowa = pctOfExact(base, CONTRIB_BPS.wypadkowa);
+  const chorobowa = includeChorobowa ? pctOfExact(base, CONTRIB_BPS.chorobowa) : 0;
+  const funduszPracy = base >= yr.minWageGrosze ? pctOfExact(base, CONTRIB_BPS.funduszPracy) : 0;
   const deductibleSocial = emerytalna + rentowa + wypadkowa + chorobowa;
-  const total = deductibleSocial + funduszPracy;
   return {
-    baseGrosze,
+    baseGrosze: base,
     emerytalna,
     rentowa,
     wypadkowa,
     chorobowa,
     funduszPracy,
     deductibleSocial,
-    total
+    total: deductibleSocial + funduszPracy
   };
 }
 
 function calcMalyZusPlusBase(annualIncomeGrosze, activeDays, yearRates) {
-  const prefBase = Math.round(yearRates.minWageGrosze * 0.30);
-  const duzyBase = Math.round(yearRates.avgWageGrosze * 0.60);
+  const yr = yearRates || ZUS_RATES[2026];
   const days = Math.max(1, Math.min(366, Math.round(Number(activeDays) || 365)));
-  const income = Math.max(0, Math.round(Number(annualIncomeGrosze) || 0));
-  if (income <= 0) return prefBase;
-  const avgMonthly = Math.round((income / days) * 30);
-  const rawBase = Math.round(avgMonthly * 0.50);
-  return Math.min(duzyBase, Math.max(prefBase, rawBase));
+  const income = clampGrosze(annualIncomeGrosze, 0);
+  const out = evaluateStatutoryMonth({
+    stage: 'maly_zus_plus',
+    mzpPrevIncome: groszeToDecimalString(income),
+    mzpPrevDays: String(days)
+  }, evalDateForYear(yr.year || 2026));
+  return out.mzpBaseGrosze;
 }
 
 function calcHealth(taxForm, monthlyRevenueGrosze, monthlyCostGrosze, deductibleSocialGrosze, yearRates) {
-  const rev = Math.max(0, monthlyRevenueGrosze);
-  const cost = Math.max(0, monthlyCostGrosze);
+  const yr = yearRates || ZUS_RATES[2026];
+  const rev = clampGrosze(monthlyRevenueGrosze, 0);
+  const cost = clampGrosze(monthlyCostGrosze, 0);
+  const dedSoc = Math.max(0, Math.round(Number(deductibleSocialGrosze) || 0));
   if (taxForm === 'ryczalt') {
-    const annualRev = rev * 12;
-    let tier = 0;
-    if (annualRev > RYC_MID_LIMIT_GROSZE) tier = 2;
-    else if (annualRev > RYC_LOW_LIMIT_GROSZE) tier = 1;
+    const out = evaluateStatutoryMonth({
+      stage: 'ulga_na_start',
+      taxForm: 'ryczalt',
+      monthlyRevenue: groszeToDecimalString(rev),
+      monthlyCost: groszeToDecimalString(cost)
+    }, evalDateForYear(yr.year || 2026));
     return {
-      healthGrosze: yearRates.ryczaltHealth[tier],
-      tier,
-      healthBaseGrosze: annualRev
+      healthGrosze: out.healthGrosze,
+      tier: out.ryczaltTier,
+      healthBaseGrosze: out.healthBaseGrosze
     };
   }
-  const incomeBase = Math.max(0, rev - cost - deductibleSocialGrosze);
-  const bps = taxForm === 'liniowy' ? 490 : 900;
-  const computed = pctOf(incomeBase, bps);
+  const incomeBase = Math.max(0, rev - cost - dedSoc);
+  const bps = taxForm === 'liniowy' ? LINIOWY_HEALTH_BPS : SKALA_HEALTH_BPS;
+  const computed = pctOfExact(incomeBase, bps);
   return {
-    healthGrosze: Math.max(yearRates.minHealthGrosze, computed),
+    healthGrosze: Math.max(yr.minHealthGrosze, computed),
     tier: -1,
     healthBaseGrosze: incomeBase
   };
@@ -236,10 +334,29 @@ function buildLadderForecast(rawInput = {}, options = {}) {
   const ulgaMonths = (canStarterRelief && !cfg.skipUlga) ? (6 + bonusMonth) : 0;
   const prefMonths = canStarterRelief ? (24 + (ulgaMonths === 0 ? bonusMonth : 0)) : 0;
 
-  const mzpRevCapGrosze = Math.round((MZP_REVENUE_LIMIT_GROSZE * Math.min(365, cfg.mzpPrevDays)) / 365);
+  const mzpRevStr = groszeToDecimalString(cfg.mzpPrevRevenueGrosze);
+  const mzpIncStr = groszeToDecimalString(cfg.mzpPrevIncomeGrosze);
+  const mzpDaysStr = String(cfg.mzpPrevDays);
+  const revStr = groszeToDecimalString(cfg.monthlyRevenueGrosze);
+  const costStr = groszeToDecimalString(cfg.monthlyCostGrosze);
+
+  const mzpCheck = evaluateStatutoryMonth({
+    stage: 'maly_zus_plus',
+    includeSickness: cfg.includeChorobowa,
+    taxForm: cfg.taxForm,
+    monthlyRevenue: revStr,
+    monthlyCost: costStr,
+    mzpEnabled: cfg.mzpEnabled,
+    formerEmployer: cfg.formerEmployer,
+    mzpPrevRevenue: mzpRevStr,
+    mzpPrevIncome: mzpIncStr,
+    mzpPrevDays: mzpDaysStr
+  }, evalDateForYear(startYear));
+
+  const mzpRevCapGrosze = mzpCheck.mzpRevCapGrosze;
   const mzpEligibleDays = cfg.mzpPrevDays >= 60;
   const mzpEligibleRevenue = cfg.mzpPrevRevenueGrosze <= mzpRevCapGrosze;
-  const canMzp = cfg.mzpEnabled && !cfg.formerEmployer && mzpEligibleDays && mzpEligibleRevenue;
+  const canMzp = mzpCheck.mzpEligible;
   const mzpMonths = canMzp ? 36 : 0;
 
   let mzpSkipReason = null;
@@ -267,39 +384,32 @@ function buildLadderForecast(rawInput = {}, options = {}) {
     else if (i < prefEndIdx) stage = 'preferencyjny';
     else if (i < mzpEndIdx) stage = 'maly_zus_plus';
 
-    const prefBase = Math.round(yearRates.minWageGrosze * 0.30);
-    const duzyBase = Math.round(yearRates.avgWageGrosze * 0.60);
+    const out = evaluateStatutoryMonth({
+      stage,
+      includeSickness: cfg.includeChorobowa,
+      taxForm: cfg.taxForm,
+      monthlyRevenue: revStr,
+      monthlyCost: costStr,
+      mzpEnabled: cfg.mzpEnabled,
+      formerEmployer: cfg.formerEmployer,
+      mzpPrevRevenue: mzpRevStr,
+      mzpPrevIncome: mzpIncStr,
+      mzpPrevDays: mzpDaysStr
+    }, evalDateForYear(year));
 
-    let socialBase = duzyBase;
-    if (stage === 'ulga') socialBase = 0;
-    else if (stage === 'preferencyjny') socialBase = prefBase;
-    else if (stage === 'maly_zus_plus') {
-      socialBase = calcMalyZusPlusBase(cfg.mzpPrevIncomeGrosze, cfg.mzpPrevDays, yearRates);
-    }
+    const social = {
+      baseGrosze: out.socialBaseGrosze,
+      emerytalna: out.emerytalnaGrosze,
+      rentowa: out.rentowaGrosze,
+      wypadkowa: out.wypadkowaGrosze,
+      chorobowa: out.chorobowaGrosze,
+      funduszPracy: out.funduszPracyGrosze,
+      deductibleSocial: out.deductibleSocialGrosze,
+      total: out.socialGrosze
+    };
 
-    const social = calcSocialFromBase(socialBase, yearRates, cfg.includeChorobowa);
-    const health = calcHealth(
-      cfg.taxForm,
-      cfg.monthlyRevenueGrosze,
-      cfg.monthlyCostGrosze,
-      social.deductibleSocial,
-      yearRates
-    );
-    const totalGrosze = social.total + health.healthGrosze;
-
-    // Baseline comparison: what if Duzy ZUS applied from day 1
-    const baselineSocial = calcSocialFromBase(duzyBase, yearRates, cfg.includeChorobowa);
-    const baselineHealth = calcHealth(
-      cfg.taxForm,
-      cfg.monthlyRevenueGrosze,
-      cfg.monthlyCostGrosze,
-      baselineSocial.deductibleSocial,
-      yearRates
-    );
-    const baselineTotal = baselineSocial.total + baselineHealth.healthGrosze;
-
-    totalForecastGrosze += totalGrosze;
-    duzyBaselineTotalGrosze += baselineTotal;
+    totalForecastGrosze += out.totalGrosze;
+    duzyBaselineTotalGrosze += out.baselineTotalGrosze;
 
     const row = {
       index: i,
@@ -310,12 +420,12 @@ function buildLadderForecast(rawInput = {}, options = {}) {
       isBonusPartial: i === 0 && bonusMonth === 1 && (ulgaMonths > 0 || prefMonths > 0),
       projectedRates: yearRates.projected,
       stage,
-      socialBaseGrosze: social.baseGrosze,
+      socialBaseGrosze: out.socialBaseGrosze,
       social,
-      healthGrosze: health.healthGrosze,
-      totalGrosze,
-      baselineTotalGrosze: baselineTotal,
-      savingGrosze: Math.max(0, baselineTotal - totalGrosze)
+      healthGrosze: out.healthGrosze,
+      totalGrosze: out.totalGrosze,
+      baselineTotalGrosze: out.baselineTotalGrosze,
+      savingGrosze: out.savingTotalGrosze
     };
     months.push(row);
 
@@ -332,12 +442,11 @@ function buildLadderForecast(rawInput = {}, options = {}) {
     const yr = yearMap.get(year);
     yr.months += 1;
     yr.socialTotalGrosze += social.total;
-    yr.healthTotalGrosze += health.healthGrosze;
-    yr.totalGrosze += totalGrosze;
+    yr.healthTotalGrosze += out.healthGrosze;
+    yr.totalGrosze += out.totalGrosze;
     yr.stages.add(stage);
   }
 
-  // Stage summaries in progression order
   const stages = STAGE_IDS.map(id => {
     const rows = months.filter(m => m.stage === id);
     if (!rows.length) {
@@ -385,7 +494,6 @@ function buildLadderForecast(rawInput = {}, options = {}) {
     };
   });
 
-  // Determine default inspected month index (today if within horizon, otherwise 0)
   const now = options.now instanceof Date ? options.now : new Date();
   const todayYear = now.getUTCFullYear();
   const todayMonth = now.getUTCMonth() + 1;
@@ -440,10 +548,7 @@ function buildLadderForecast(rawInput = {}, options = {}) {
 
 // R190: Neutralize spreadsheet formula injection (=, +, -, @, tab, CR) in exported CSV cells.
 function escapeCsvCell(value) {
-  let s = String(value ?? '');
-  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
-  if (/[",\r\n]/.test(s)) return '"' + s.replaceAll('"', '""') + '"';
-  return s;
+  return _CK.formatCsvCell({ kind: 'text', value: String(value ?? '') });
 }
 
 function buildForecastCsv(forecast, headers) {
@@ -453,30 +558,29 @@ function buildForecastCsv(forecast, headers) {
     'Chorobowa (PLN)', 'Fundusz Pracy (PLN)', 'Social Total (PLN)',
     'Zdrowotna (PLN)', 'Total ZUS (PLN)'
   ];
-  const plnPlain = g => (g / 100).toFixed(2);
-  const lines = [cols.map(escapeCsvCell).join(',')];
+  const rows = [cols.map(h => ({ kind: 'text', value: String(h ?? '') }))];
   for (const m of forecast.months) {
-    const row = [
-      m.monthNumber,
-      m.ym,
-      m.stage,
-      plnPlain(m.socialBaseGrosze),
-      plnPlain(m.social.emerytalna),
-      plnPlain(m.social.rentowa),
-      plnPlain(m.social.wypadkowa),
-      plnPlain(m.social.chorobowa),
-      plnPlain(m.social.funduszPracy),
-      plnPlain(m.social.total),
-      plnPlain(m.healthGrosze),
-      plnPlain(m.totalGrosze)
-    ];
-    lines.push(row.map(escapeCsvCell).join(','));
+    rows.push([
+      { kind: 'validated-number', minor: BigInt(m.monthNumber), digits: 0 },
+      { kind: 'text', value: m.ym },
+      { kind: 'text', value: m.stage },
+      { kind: 'validated-number', minor: BigInt(m.socialBaseGrosze), digits: 2 },
+      { kind: 'validated-number', minor: BigInt(m.social.emerytalna), digits: 2 },
+      { kind: 'validated-number', minor: BigInt(m.social.rentowa), digits: 2 },
+      { kind: 'validated-number', minor: BigInt(m.social.wypadkowa), digits: 2 },
+      { kind: 'validated-number', minor: BigInt(m.social.chorobowa), digits: 2 },
+      { kind: 'validated-number', minor: BigInt(m.social.funduszPracy), digits: 2 },
+      { kind: 'validated-number', minor: BigInt(m.social.total), digits: 2 },
+      { kind: 'validated-number', minor: BigInt(m.healthGrosze), digits: 2 },
+      { kind: 'validated-number', minor: BigInt(m.totalGrosze), digits: 2 }
+    ]);
   }
-  return '\uFEFF' + lines.join('\r\n') + '\r\n';
+  return _CK.serializeCsvWithBom(rows);
 }
 
 if (typeof module !== 'undefined') {
   module.exports = {
+    ENGINE_VERSION,
     LAW_META,
     ZUS_RATES,
     CONTRIB_BPS,
@@ -489,8 +593,10 @@ if (typeof module !== 'undefined') {
     isLawReviewDue,
     getYearRates,
     clampGrosze,
+    groszeToDecimalString,
     parsePlnToGrosze,
     formatPln,
+    evaluateStatutoryMonth,
     calcSocialFromBase,
     calcMalyZusPlusBase,
     calcHealth,

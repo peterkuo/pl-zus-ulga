@@ -1,0 +1,69 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "PL-ZUS-AMOUNT-001: Non-negative PLN up to 100,000,000.00 accepting dot decimal and comma/space thousands grouping, rejecting comma decimal and negatives",
+      "regional": true
+    },
+    "monthlyRevenueField": {
+      "kind": "field",
+      "basis": "PL-ZUS-FIELD-REV-001: Invalid monthlyRevenue retracts totalGrosze and recovers cleanly",
+      "regional": true
+    },
+    "mzpPrevDaysField": {
+      "kind": "field",
+      "basis": "PL-ZUS-FIELD-DAYS-001: mzpPrevDays denominator must stay integer in [1, 366]",
+      "regional": true
+    },
+    "stageField": {
+      "kind": "field",
+      "basis": "PL-ZUS-FIELD-STAGE-001: stage enum strictly selects Ulga, Preferencyjny, Mały ZUS Plus, or Duży ZUS",
+      "regional": true
+    },
+    "ryczaltLowTierBoundary": {
+      "kind": "boundary",
+      "basis": "PL-ZUS-RYCZALT-60K: Annual revenue <= 60,000 PLN stays tier 0; 60,000.12 enters tier 1",
+      "regional": true
+    },
+    "ryczaltMidTierBoundary": {
+      "kind": "boundary",
+      "basis": "PL-ZUS-RYCZALT-300K: Annual revenue <= 300,000 PLN stays tier 1; above enters tier 2",
+      "regional": true
+    },
+    "mzp120kBoundary": {
+      "kind": "boundary",
+      "basis": "PL-ZUS-MZP-120K: Prior-year revenue cap at exactly 120,000.00 PLN for 365 active days",
+      "regional": true
+    },
+    "mzpDays60Boundary": {
+      "kind": "boundary",
+      "basis": "PL-ZUS-MZP-60D: Minimum 60 active business days in prior year required for Mały ZUS Plus (with revenue within pro-rated cap)",
+      "regional": true
+    },
+    "yearRuleSet2025To2026": {
+      "kind": "boundary",
+      "basis": "PL-ZUS-YEAR-BOUNDARY: Half-open ruleSet switch at 2026-01-01 without silent cross-year fallback",
+      "regional": true
+    }
+  }
+}

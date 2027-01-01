@@ -1,0 +1,595 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "pl-zus-ulga",
+  "cases": [
+    {
+      "id": "PL-ZUS-2026-ULGA-MIN-HEALTH",
+      "kind": "official-spot-check",
+      "origin": "official-example",
+      "ruleVersion": "pl-zus-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1-ZUS-2026",
+        "S2-Biznes-gov-pl",
+        "LAW-SPEC-Case-1"
+      ],
+      "input": {
+        "stage": "ulga_na_start",
+        "includeSickness": true,
+        "taxForm": "skala",
+        "monthlyRevenue": "0",
+        "monthlyCost": "0"
+      },
+      "expected": {
+        "socialBaseGrosze": "0",
+        "socialGrosze": "0",
+        "minHealthGrosze": "43254",
+        "healthGrosze": "43254",
+        "totalGrosze": "43254"
+      },
+      "derivation": [
+        "Ulga na start (months 1-6): social ZUS = PLN 0.00 (0 grosze)",
+        "2026 min health insurance = 9% * 4,806.00 = PLN 432.54 (43,254 grosze)"
+      ]
+    },
+    {
+      "id": "PL-ZUS-2026-PREF-NO-SICK",
+      "kind": "official-spot-check",
+      "origin": "official-example",
+      "ruleVersion": "pl-zus-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1-ZUS-2026",
+        "LAW-SPEC-Case-2"
+      ],
+      "input": {
+        "stage": "preferencyjny",
+        "includeSickness": false,
+        "taxForm": "ryczalt",
+        "monthlyRevenue": "4000"
+      },
+      "expected": {
+        "socialBaseGrosze": "144180",
+        "emerytalnaGrosze": "28144",
+        "rentowaGrosze": "11534",
+        "wypadkowaGrosze": "2408",
+        "chorobowaGrosze": "0",
+        "funduszPracyGrosze": "0",
+        "socialGrosze": "42086",
+        "ryczaltTier": "0",
+        "healthGrosze": "49835",
+        "totalGrosze": "91921"
+      },
+      "derivation": [
+        "2026 Preferencyjny base = 30% * 4,806.00 = 1,441.80 PLN (144,180 grosze)",
+        "Emerytalna 19.52% = 281.44; Rentowa 8.00% = 115.34; Wypadkowa 1.67% = 24.08; FP = 0 (base < 4,806.00)",
+        "Total social excl. sickness = 281.44 + 115.34 + 24.08 = 420.86 PLN (42,086 grosze)",
+        "Ryczałt annual revenue 48,000 <= 60,000 -> tier 0 -> 498.35 PLN (49,835 grosze)"
+      ]
+    },
+    {
+      "id": "PL-ZUS-2026-PREF-WITH-SICK",
+      "kind": "official-spot-check",
+      "origin": "official-example",
+      "ruleVersion": "pl-zus-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1-ZUS-2026",
+        "S2-Biznes-gov-pl",
+        "LAW-SPEC-Case-3",
+        "LAW-SPEC-Case-5"
+      ],
+      "input": {
+        "stage": "preferencyjny",
+        "includeSickness": true,
+        "taxForm": "ryczalt",
+        "monthlyRevenue": "9500"
+      },
+      "expected": {
+        "socialBaseGrosze": "144180",
+        "chorobowaGrosze": "3532",
+        "socialGrosze": "45618",
+        "ryczaltTier": "1",
+        "healthGrosze": "83058",
+        "totalGrosze": "128676",
+        "duzySocialGrosze": "192676",
+        "savingsMonthlySocialGrosze": "147058"
+      },
+      "derivation": [
+        "Preferencyjny incl. 2.45% sickness: 420.86 + round_half_up(1,441.80 * 0.0245) = 420.86 + 35.32 = 456.18 PLN",
+        "Duży ZUS incl. sickness = 1,926.76 PLN -> monthly social savings = 1,926.76 - 456.18 = 1,470.58 PLN (147,058 grosze)",
+        "Ryczałt annual revenue 114,000 in (60k, 300k] -> tier 1 -> 830.58 PLN"
+      ]
+    },
+    {
+      "id": "PL-ZUS-2026-DUZY-NO-SICK",
+      "kind": "official-spot-check",
+      "origin": "official-example",
+      "ruleVersion": "pl-zus-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1-ZUS-2026",
+        "LAW-SPEC-Case-4"
+      ],
+      "input": {
+        "stage": "duzy_zus",
+        "includeSickness": false,
+        "taxForm": "ryczalt",
+        "monthlyRevenue": "26000"
+      },
+      "expected": {
+        "socialBaseGrosze": "565200",
+        "emerytalnaGrosze": "110327",
+        "rentowaGrosze": "45216",
+        "wypadkowaGrosze": "9439",
+        "chorobowaGrosze": "0",
+        "funduszPracyGrosze": "13847",
+        "socialGrosze": "178829",
+        "ryczaltTier": "2",
+        "healthGrosze": "149504",
+        "totalGrosze": "328333",
+        "savingsMonthlySocialGrosze": "0"
+      },
+      "derivation": [
+        "2026 Duży ZUS base = 60% * 9,420.00 = 5,652.00 PLN (565,200 grosze)",
+        "Emerytalna 1,103.27 + Rentowa 452.16 + Wypadkowa 94.39 + FP 138.47 = 1,788.29 PLN (178,829 grosze)",
+        "Ryczałt annual revenue 312,000 > 300,000 -> tier 2 -> 1,495.04 PLN"
+      ]
+    },
+    {
+      "id": "PL-ZUS-2026-DUZY-WITH-SICK-LINIOWY",
+      "kind": "tax-form-check",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pl-zus-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1-ZUS-2026",
+        "pl-zus-ulga/docs/KNOWLEDGE.md"
+      ],
+      "input": {
+        "stage": "duzy_zus",
+        "includeSickness": true,
+        "taxForm": "liniowy",
+        "monthlyRevenue": "20000",
+        "monthlyCost": "2000"
+      },
+      "expected": {
+        "deductibleSocialGrosze": "178829",
+        "funduszPracyGrosze": "13847",
+        "socialGrosze": "192676",
+        "healthBaseGrosze": "1621171",
+        "healthGrosze": "79437",
+        "totalGrosze": "272113"
+      },
+      "derivation": [
+        "Deductible social (excl. FP) = 1,103.27 + 452.16 + 94.39 + 138.47 = 1,788.29 PLN",
+        "Liniowy health base = 20,000.00 - 2,000.00 - 1,788.29 = 16,211.71 PLN",
+        "Liniowy 4.9% = round_half_up(1,621,171 * 490 / 10,000) = 79,437 grosze (794.37 PLN)"
+      ]
+    },
+    {
+      "id": "PL-ZUS-2025-PREF-SKALA",
+      "kind": "cross-year-check",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pl-zus-2025",
+      "evaluationDate": "2025-06-01",
+      "sourceRefs": [
+        "S1-ZUS-2025",
+        "pl-zus-ulga/tools/verify.mjs"
+      ],
+      "input": {
+        "stage": "preferencyjny",
+        "includeSickness": true,
+        "taxForm": "skala",
+        "monthlyRevenue": "10000",
+        "monthlyCost": "1000"
+      },
+      "expected": {
+        "socialBaseGrosze": "139980",
+        "emerytalnaGrosze": "27324",
+        "rentowaGrosze": "11198",
+        "wypadkowaGrosze": "2338",
+        "chorobowaGrosze": "3430",
+        "funduszPracyGrosze": "0",
+        "socialGrosze": "44290",
+        "minHealthGrosze": "31496",
+        "healthBaseGrosze": "855710",
+        "healthGrosze": "77014",
+        "totalGrosze": "121304",
+        "duzySocialGrosze": "177396",
+        "savingsMonthlySocialGrosze": "133106"
+      },
+      "derivation": [
+        "2025 min wage 4,666.00 -> Preferencyjny base 1,399.80 PLN -> social incl. sickness = 442.90 PLN",
+        "Skala health base = 10,000 - 1,000 - 442.90 = 8,557.10 PLN -> 9% = 770.14 PLN (> 314.96 min)",
+        "2025 Duży ZUS base 5,203.80 -> social incl. sickness = 1,773.96 PLN -> savings = 1,331.06 PLN"
+      ]
+    },
+    {
+      "id": "PL-ZUS-2026-MZP-DEFAULT-365D",
+      "kind": "maly-zus-plus",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pl-zus-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S2-Biznes-gov-pl",
+        "pl-zus-ulga/docs/KNOWLEDGE.md"
+      ],
+      "input": {
+        "stage": "maly_zus_plus",
+        "includeSickness": true,
+        "taxForm": "ryczalt",
+        "monthlyRevenue": "9500",
+        "mzpPrevRevenue": "114000",
+        "mzpPrevIncome": "84000",
+        "mzpPrevDays": "365"
+      },
+      "expected": {
+        "mzpEligible": true,
+        "mzpRevCapGrosze": "12000000",
+        "mzpBaseGrosze": "345206",
+        "emerytalnaGrosze": "67384",
+        "rentowaGrosze": "27616",
+        "wypadkowaGrosze": "5765",
+        "chorobowaGrosze": "8458",
+        "funduszPracyGrosze": "0",
+        "socialGrosze": "109223"
+      },
+      "derivation": [
+        "MZP avg monthly profit = round_half_up(8,400,000 * 30 / 365) = 690,411 grosze",
+        "50% base = round_half_up(690,411 / 2) = 345,206 grosze (within [144,180, 565,200], < 480,600 so FP = 0)",
+        "Social = 673.84 + 276.16 + 57.65 + 84.58 = 1,092.23 PLN (109,223 grosze)"
+      ]
+    },
+    {
+      "id": "PL-ZUS-2026-MZP-FP-CLAMP-UP",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pl-zus-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1-ZUS-2026",
+        "S2-Biznes-gov-pl"
+      ],
+      "input": {
+        "stage": "maly_zus_plus",
+        "includeSickness": false,
+        "taxForm": "ryczalt",
+        "monthlyRevenue": "9500",
+        "mzpPrevRevenue": "120000",
+        "mzpPrevIncome": "180000",
+        "mzpPrevDays": "365"
+      },
+      "expected": {
+        "mzpEligible": true,
+        "mzpBaseGrosze": "565200",
+        "funduszPracyGrosze": "13847",
+        "socialGrosze": "178829"
+      },
+      "derivation": [
+        "50% of (180,000 * 30 / 365) = 7,397.26 PLN -> clamped to 2026 Duży ZUS ceiling 5,652.00 PLN",
+        "5,652.00 >= 4,806.00 -> Fundusz Pracy 138.47 PLN applies -> total excl. sickness = 1,788.29 PLN"
+      ]
+    },
+    {
+      "id": "PL-ZUS-2026-MZP-OVER-120K",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pl-zus-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S2-Biznes-gov-pl"
+      ],
+      "input": {
+        "stage": "maly_zus_plus",
+        "mzpPrevRevenue": "120000.01",
+        "mzpPrevDays": "365"
+      },
+      "expected": {
+        "mzpEligible": false,
+        "mzpRevCapGrosze": "12000000"
+      },
+      "derivation": [
+        "Prior-year revenue 120,000.01 PLN exceeds 120,000.00 PLN statutory cap -> mzpEligible = false"
+      ]
+    },
+    {
+      "id": "PL-ZUS-2025-DUZY-MIN-HEALTH-FLOOR",
+      "kind": "rounding-edge",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pl-zus-2025",
+      "evaluationDate": "2025-06-01",
+      "sourceRefs": [
+        "S1-ZUS-2025"
+      ],
+      "input": {
+        "stage": "duzy_zus",
+        "includeSickness": true,
+        "taxForm": "liniowy",
+        "monthlyRevenue": "5000",
+        "monthlyCost": "4000"
+      },
+      "expected": {
+        "socialGrosze": "177396",
+        "healthBaseGrosze": "0",
+        "minHealthGrosze": "31496",
+        "healthGrosze": "31496",
+        "totalGrosze": "208892"
+      },
+      "derivation": [
+        "Income base = max(0, 5,000 - 4,000 - 1,646.47) = 0 -> floored to 2025 minimum health 314.96 PLN",
+        "Total = 1,773.96 + 314.96 = 2,088.92 PLN (208,892 grosze)"
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "PL-ZUS-AMOUNT-001: Non-negative PLN up to 100,000,000.00 accepting dot decimal and comma/space thousands grouping, rejecting comma decimal and negatives",
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": true,
+      "allowSpaceGrouping": true,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "max": "10000000000",
+      "grouped": [
+        "9,500.50",
+        950050
+      ],
+      "extra": [
+        [
+          "4806.00",
+          480600
+        ],
+        [
+          "4 806.00",
+          480600
+        ],
+        [
+          "65000,50",
+          null
+        ],
+        [
+          "100000000.00",
+          10000000000
+        ],
+        [
+          "100000000.01",
+          null
+        ],
+        [
+          "-1",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "monthlyRevenueField": {
+        "basis": "PL-ZUS-FIELD-REV-001: Invalid monthlyRevenue retracts totalGrosze and recovers cleanly",
+        "field": "monthlyRevenue",
+        "outputId": "totalGrosze",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "9500",
+          128676
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "65000,50",
+            null
+          ],
+          [
+            "100000000.01",
+            null
+          ],
+          [
+            "4000",
+            95453
+          ],
+          [
+            "30000",
+            195122
+          ],
+          [
+            "9500",
+            128676
+          ]
+        ]
+      },
+      "mzpPrevDaysField": {
+        "basis": "PL-ZUS-FIELD-DAYS-001: mzpPrevDays denominator must stay integer in [1, 366]",
+        "field": "mzpPrevDays",
+        "outputId": "mzpBaseGrosze",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "365",
+          345206
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "-10",
+            null
+          ],
+          [
+            "367",
+            null
+          ],
+          [
+            "1.5",
+            null
+          ],
+          [
+            "60",
+            565200
+          ],
+          [
+            "365",
+            345206
+          ]
+        ]
+      },
+      "stageField": {
+        "basis": "PL-ZUS-FIELD-STAGE-001: stage enum strictly selects Ulga, Preferencyjny, Mały ZUS Plus, or Duży ZUS",
+        "field": "stage",
+        "outputId": "socialGrosze",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "preferencyjny",
+          45618
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "invalid_stage",
+            null
+          ],
+          [
+            "ulga_na_start",
+            0
+          ],
+          [
+            "duzy_zus",
+            192676
+          ],
+          [
+            "preferencyjny",
+            45618
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "ryczaltLowTierBoundary": {
+        "basis": "PL-ZUS-RYCZALT-60K: Annual revenue <= 60,000 PLN stays tier 0; 60,000.12 enters tier 1",
+        "field": "monthlyRevenue",
+        "outputId": "healthGrosze",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "5000.00",
+          49835
+        ],
+        "at": [
+          "5000.01",
+          83058
+        ],
+        "after": [
+          "25000.00",
+          83058
+        ]
+      },
+      "ryczaltMidTierBoundary": {
+        "basis": "PL-ZUS-RYCZALT-300K: Annual revenue <= 300,000 PLN stays tier 1; above enters tier 2",
+        "field": "monthlyRevenue",
+        "outputId": "healthGrosze",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "24999.99",
+          83058
+        ],
+        "at": [
+          "25000.00",
+          83058
+        ],
+        "after": [
+          "25000.01",
+          149504
+        ]
+      },
+      "mzp120kBoundary": {
+        "basis": "PL-ZUS-MZP-120K: Prior-year revenue cap at exactly 120,000.00 PLN for 365 active days",
+        "field": "mzpPrevRevenue",
+        "outputId": "mzpEligible",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "119999.99",
+          true
+        ],
+        "at": [
+          "120000.00",
+          true
+        ],
+        "after": [
+          "120000.01",
+          false
+        ]
+      },
+      "mzpDays60Boundary": {
+        "basis": "PL-ZUS-MZP-60D: Minimum 60 active business days in prior year required for Mały ZUS Plus (with revenue within pro-rated cap)",
+        "field": "mzpPrevDays",
+        "outputId": "mzpEligible",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          {
+            "mzpPrevRevenue": "10000",
+            "mzpPrevDays": "59"
+          },
+          false
+        ],
+        "at": [
+          {
+            "mzpPrevRevenue": "10000",
+            "mzpPrevDays": "60"
+          },
+          true
+        ],
+        "after": [
+          {
+            "mzpPrevRevenue": "10000",
+            "mzpPrevDays": "61"
+          },
+          true
+        ]
+      },
+      "yearRuleSet2025To2026": {
+        "basis": "PL-ZUS-YEAR-BOUNDARY: Half-open ruleSet switch at 2026-01-01 without silent cross-year fallback",
+        "field": "stage",
+        "outputId": "socialGrosze",
+        "before": [
+          {
+            "evaluationDate": "2025-12-31",
+            "stage": "preferencyjny",
+            "includeSickness": true
+          },
+          44290
+        ],
+        "at": [
+          {
+            "evaluationDate": "2026-01-01",
+            "stage": "preferencyjny",
+            "includeSickness": true
+          },
+          45618
+        ],
+        "after": [
+          {
+            "evaluationDate": "2026-12-31",
+            "stage": "preferencyjny",
+            "includeSickness": true
+          },
+          45618
+        ]
+      }
+    }
+  }
+}

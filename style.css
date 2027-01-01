@@ -844,6 +844,7 @@ footer a, summary { color: var(--accent); cursor: pointer; }
 /* A4 Formal Print Mode (R132 / R161) */
 @media print {
   @page { size: A4; margin: 14mm; }
+  [hidden] { display: none !important; }
   body { background: #fff; padding: 0; }
   main { width: 100%; gap: 10px; }
   [hidden]:not(.panel), .mobile-tabs, #help, .action-row, .chip-row, .toolbar-actions, dialog, #toast { display: none !important; }
@@ -852,3 +853,5 @@ footer a, summary { color: var(--accent); cursor: pointer; }
   .card { break-inside: avoid; border-color: #bbb; background: #fff; padding: 10px 12px; }
   .stage-item.is-current { box-shadow: none; border-color: #333; }
 }
+
+body .pending-input { display: none !important; }
