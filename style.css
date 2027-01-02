@@ -855,3 +855,6 @@ footer a, summary { color: var(--accent); cursor: pointer; }
 }
 
 body .pending-input { display: none !important; }
+
+.share-result-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.share-result-bar button { min-height: 44px; padding: .45rem .9rem; }
